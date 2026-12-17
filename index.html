@@ -89,7 +89,11 @@
                 </a>
             </div>
             <!-- Area User / Login & Admin -->
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2 flex-wrap justify-center">
+                <button onclick="openVisitorModal()" class="flex items-center gap-1.5 bg-jogja-gold text-jogja-soganDark hover:bg-jogja-goldLight px-3 py-1 rounded-full font-bold transition duration-200 shadow-sm">
+                    <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+                    <span>Daftar Visitor</span>
+                </button>
                 <button onclick="openAdminGate()" class="flex items-center gap-1.5 bg-white/10 hover:bg-jogja-gold hover:text-jogja-soganDark border border-jogja-gold/40 px-3 py-1 rounded-full font-semibold transition duration-200">
                     <i data-lucide="shield" class="w-3.5 h-3.5"></i>
                     <span id="topAdminBtnText">Admin</span>
@@ -517,6 +521,32 @@
                     </ul>
                 </div>
             </div>
+
+            <!-- Baris Visitor Counter (FreeVisitorCounters.com) & Buku Tamu -->
+            <div class="mt-8 pt-6 border-t border-jogja-gold/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center justify-center sm:justify-start gap-3">
+                    <button type="button" onclick="openVisitorModal()" class="inline-flex items-center gap-2 bg-jogja-gold hover:bg-jogja-goldLight text-jogja-soganDark font-bold text-xs px-4 py-2 rounded-full shadow-md transition">
+                        <i data-lucide="book-user" class="w-3.5 h-3.5"></i>
+                        <span>Catat Kunjungan &amp; Email</span>
+                    </button>
+                    <div class="flex items-center gap-2 bg-black/25 border border-jogja-gold/30 px-3.5 py-1.5 rounded-full text-xs text-amber-100">
+                        <i data-lucide="eye" class="w-3.5 h-3.5 text-jogja-goldLight"></i>
+                        <span>Tercatat Lokal:</span>
+                        <strong id="footerVisitorTotal" class="text-jogja-goldLight">0</strong>
+                    </div>
+                </div>
+
+                <!-- Widget FreeVisitorCounters.com -->
+                <div id="freeVisitorCounterWrap" class="flex items-center gap-2 bg-black/25 border border-jogja-gold/30 px-4 py-2 rounded-xl text-[11px] text-amber-100/90">
+                    <a href="https://www.freevisitorcounters.com/" target="_blank" rel="noopener" class="hover:text-jogja-goldLight transition font-semibold">Visitor Counter:</a>
+                    <div id="fvcWidget" class="inline-flex items-center">
+                        <script type="text/javascript" src="https://www.freevisitorcounters.com/auth.php?id=b8f3c2d1a0e9f8b7c6d5e4f3a2b1c0d9e8f7a6b5"></script>
+                        <script type="text/javascript" src="https://www.freevisitorcounters.com/en/home/counter/1234567/t/2"></script>
+                    </div>
+                    <noscript><span class="text-jogja-goldLight font-bold">Aktif</span></noscript>
+                </div>
+            </div>
+
             <div class="pt-6 text-center text-xs text-amber-200/70">
                 &copy; 2026 Perpustakaan Budaya Prapanca — SMAN 2 Bantul. Daerah Istimewa Yogyakarta.
             </div>
@@ -728,6 +758,9 @@
                 <button id="adminTabBooks" onclick="switchAdminTab('books')" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-jogja-soganDark border border-b-0 border-amber-200 flex items-center gap-2 whitespace-nowrap">
                     <i data-lucide="books" class="w-4 h-4 text-jogja-gold"></i> Kelola Buku
                 </button>
+                <button id="adminTabVisitors" onclick="switchAdminTab('visitors')" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold text-jogja-muted hover:text-jogja-soganDark flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Laporan Visitor
+                </button>
                 <button id="adminTabInfo" onclick="switchAdminTab('info')" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold text-jogja-muted hover:text-jogja-soganDark flex items-center gap-2 whitespace-nowrap">
                     <i data-lucide="contact" class="w-4 h-4"></i> Info &amp; Kontak
                 </button>
@@ -738,6 +771,46 @@
 
             <!-- Body Content -->
             <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- 4 KARTU STATISTIK VISITOR DI BAGIAN ATAS DASHBOARD ADMIN -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                    <div class="bg-jogja-mori rounded-2xl p-4 border border-jogja-gold/30 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-jogja-soganDark text-jogja-goldLight flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-jogja-muted truncate">Hari Ini</p>
+                            <p id="statToday" class="text-xl sm:text-2xl font-extrabold text-jogja-soganDark leading-tight">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-jogja-mori rounded-2xl p-4 border border-jogja-gold/30 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-jogja-sogan text-amber-50 flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-days" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-jogja-muted truncate">Bulan Ini</p>
+                            <p id="statMonth" class="text-xl sm:text-2xl font-extrabold text-jogja-soganDark leading-tight">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-jogja-mori rounded-2xl p-4 border border-jogja-gold/30 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-jogja-terracotta text-amber-50 flex items-center justify-center shrink-0">
+                            <i data-lucide="calendar-range" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-semibold text-jogja-muted truncate">Tahun Ini</p>
+                            <p id="statYear" class="text-xl sm:text-2xl font-extrabold text-jogja-soganDark leading-tight">0</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-jogja-gold/25 to-amber-50 rounded-2xl p-4 border border-jogja-gold flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-jogja-gold text-jogja-soganDark flex items-center justify-center shrink-0">
+                            <i data-lucide="users" class="w-5 h-5"></i>
+                        </div>
+                        <div class="min-w-0">
+                            <p class="text-[11px] font-bold text-jogja-sogan truncate">Total Visitor</p>
+                            <p id="statTotal" class="text-xl sm:text-2xl font-extrabold text-jogja-soganDark leading-tight">0</p>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- TAB 1: KELOLA BUKU (CRUD) -->
                 <div id="adminPanelBooks" class="space-y-6">
                     <!-- Form Tambah / Edit Buku -->
@@ -827,6 +900,91 @@
                                     </tr>
                                 </thead>
                                 <tbody id="adminBookTableBody" class="divide-y divide-amber-100 bg-white">
+                                    <!-- Diisi dinamis -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB BARU: LAPORAN VISITOR & STATISTIK -->
+                <div id="adminPanelVisitors" class="hidden space-y-5">
+                    <!-- Filter Periode & Aksi -->
+                    <div class="bg-jogja-mori/70 rounded-2xl p-4 border border-jogja-gold/30 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="vModeDay" onclick="setVisitorReportMode('day')" class="v-mode-btn px-4 py-2 rounded-xl text-xs font-bold bg-jogja-soganDark text-amber-50 border border-jogja-gold/40 transition">Per Hari</button>
+                            <button type="button" id="vModeMonth" onclick="setVisitorReportMode('month')" class="v-mode-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-jogja-text border border-amber-200 hover:bg-amber-50 transition">Per Bulan</button>
+                            <button type="button" id="vModeYear" onclick="setVisitorReportMode('year')" class="v-mode-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-jogja-text border border-amber-200 hover:bg-amber-50 transition">Per Tahun</button>
+
+                            <div class="ml-0 sm:ml-2">
+                                <input type="date" id="visitorDateInput" onchange="renderVisitorReport()" class="px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-semibold text-jogja-soganDark focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                                <input type="month" id="visitorMonthInput" onchange="renderVisitorReport()" class="hidden px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-semibold text-jogja-soganDark focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                                <select id="visitorYearSelect" onchange="renderVisitorReport()" class="hidden px-3 py-1.5 rounded-xl border border-amber-300 bg-white text-xs font-semibold text-jogja-soganDark focus:ring-2 focus:ring-jogja-gold focus:outline-none"></select>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" onclick="exportVisitorsCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-bold transition flex items-center gap-1.5">
+                                <i data-lucide="download" class="w-3.5 h-3.5"></i> Ekspor CSV
+                            </button>
+                            <button type="button" onclick="confirmClearVisitors()" class="px-3.5 py-2 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 text-xs font-bold transition flex items-center gap-1.5">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Hapus Riwayat
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Ringkasan Periode Terpilih -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="bg-white rounded-2xl p-4 border border-amber-200">
+                            <p class="text-[11px] font-semibold text-jogja-muted">Total Kunjungan Periode</p>
+                            <p id="reportPeriodCount" class="text-2xl font-extrabold text-jogja-soganDark mt-1">0</p>
+                        </div>
+                        <div class="bg-white rounded-2xl p-4 border border-amber-200">
+                            <p class="text-[11px] font-semibold text-jogja-muted">Email Unik</p>
+                            <p id="reportUniqueEmails" class="text-2xl font-extrabold text-jogja-gold mt-1">0</p>
+                        </div>
+                        <div class="col-span-2 sm:col-span-1 bg-white rounded-2xl p-4 border border-amber-200">
+                            <p class="text-[11px] font-semibold text-jogja-muted">Periode Laporan</p>
+                            <p id="reportPeriodLabel" class="text-sm font-bold text-jogja-soganDark mt-2 truncate">-</p>
+                        </div>
+                    </div>
+
+                    <!-- Grafik Batang Visual (HTML/CSS Bar Chart) -->
+                    <div class="bg-white rounded-2xl p-4 sm:p-5 border border-jogja-gold/30 space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <h5 class="font-serif font-bold text-jogja-soganDark text-sm flex items-center gap-2">
+                                <i data-lucide="bar-chart-2" class="w-4 h-4 text-jogja-gold"></i>
+                                Grafik Distribusi Kunjungan
+                            </h5>
+                            <span id="chartSubtitle" class="text-[11px] text-jogja-muted">Distribusi per jam</span>
+                        </div>
+                        <div class="overflow-x-auto pb-2">
+                            <div id="visitorBarChart" class="flex items-end gap-1.5 sm:gap-2 h-44 min-w-[420px] pt-6 px-2 border-b border-amber-200 bg-jogja-mori/40 rounded-t-xl">
+                                <!-- Diisi dinamis -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tabel Daftar Visitor -->
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <p class="text-sm font-bold text-jogja-soganDark">Daftar Visitor (<span id="visitorTableCount">0</span>)</p>
+                            <div class="relative w-full sm:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-jogja-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="visitorSearchInput" oninput="renderVisitorReport()" placeholder="Cari email atau nama..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-amber-200 text-xs focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-amber-200">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-jogja-soganDark text-amber-50 text-xs">
+                                    <tr>
+                                        <th class="px-4 py-3 font-semibold w-12">No</th>
+                                        <th class="px-4 py-3 font-semibold">Waktu Kunjungan</th>
+                                        <th class="px-4 py-3 font-semibold">Nama</th>
+                                        <th class="px-4 py-3 font-semibold">Email Visitor</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="visitorTableBody" class="divide-y divide-amber-100 bg-white">
                                     <!-- Diisi dinamis -->
                                 </tbody>
                             </table>
@@ -935,6 +1093,41 @@
         </div>
     </div>
 
+    <!-- D5. MODAL BUKU TAMU DIGITAL (DAFTAR VISITOR) -->
+    <div id="visitorModal" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border border-jogja-gold/50">
+            <div class="bg-jogja-soganDark text-white px-6 py-4 flex justify-between items-center border-b-2 border-jogja-gold">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="book-user" class="w-5 h-5 text-jogja-goldLight"></i>
+                    <h3 class="font-serif text-lg font-bold text-jogja-goldLight">Buku Tamu Digital</h3>
+                </div>
+                <button type="button" onclick="closeVisitorModal()" class="text-amber-100/70 hover:text-jogja-goldLight transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleVisitorSubmit(event)" class="p-6 space-y-4">
+                <p class="text-xs text-jogja-muted leading-relaxed">Sugeng rawuh di <strong>Perpustakaan Budaya Prapanca</strong>. Silakan catat kunjungan Anda untuk mendukung statistik literasi SMAN 2 Bantul.</p>
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Email Visitor <span class="text-red-600">*</span></label>
+                    <input type="email" id="visitorEmailInput" required placeholder="nama@sma.belajar.id atau email@gmail.com"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Nama Lengkap <span class="text-jogja-muted font-normal">(opsional)</span></label>
+                    <input type="text" id="visitorNameInput" placeholder="Contoh: Dewi Larasati"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeVisitorModal()" class="px-4 py-2.5 rounded-xl border border-amber-200 text-xs font-semibold text-jogja-sogan hover:bg-jogja-mori transition">Batal</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold text-xs shadow-md border border-jogja-gold/40 transition flex items-center gap-2">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-jogja-goldLight"></i>
+                        <span>Catat Kunjungan</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- E. TOAST NOTIFICATION -->
     <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-jogja-soganDark text-amber-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-jogja-gold flex items-center gap-3 text-sm font-medium max-w-sm">
         <i data-lucide="check-circle" class="w-5 h-5 text-jogja-goldLight shrink-0"></i>
@@ -947,7 +1140,8 @@
             books: 'bp_books_v1',
             settings: 'bp_settings_v1',
             adminPass: 'bp_admin_pass_v1',
-            adminSession: 'bp_admin_session_v1'
+            adminSession: 'bp_admin_session_v1',
+            visitors: 'bp_visitors'
         };
 
         const DEFAULT_ADMIN_PASS = 'exsco1976';
@@ -959,126 +1153,164 @@
             announcement: ''
         };
 
-        // Data 9 Koleksi Buku Realistis Budaya Prapanca (Default)
         const DEFAULT_BOOKS = [
             {
                 id: 1,
+                title: 'Babad Tanah Jawi: Sejarah Kerajaan-Kerajaan di Jawa',
+                author: 'W.L. Olthof',
                 category: 'Budaya & Sejarah Jogja',
-                title: 'Kraton Yogyakarta: Filosofi & Tata Ruang',
-                author: 'Dr. Sri Margana, dkk.',
-                year: 2023,
-                isbn: '978-602-1234-01-1',
-                stock: 4,
-                shelf: '959.82 / Rak B-01',
+                year: 2017,
+                isbn: '978-602-291-123-4',
+                stock: 3,
                 status: 'Tersedia',
+                shelf: '959.82 / Rak B-01',
                 color: 'from-jogja-sogan to-jogja-soganDark',
-                synopsis: 'Mengupas tuntas filosofi sumbu imajiner Yogyakarta, makna simbolik arsitektur Keraton, serta peran budaya Jawa dalam membangun karakter masyarakat Bantul dan sekitarnya.'
+                synopsis: 'Karya sastra sejarah Jawa yang mengisahkan silsilah dan perjalanan kerajaan-kerajaan besar di tanah Jawa hingga era Mataram Islam.'
             },
             {
                 id: 2,
+                title: 'Kakawin Nagarakretagama',
+                author: 'Mpu Prapanca',
                 category: 'Fiksi & Sastra',
-                title: 'Ronggeng Dukuh Paruk',
-                author: 'Ahmad Tohari',
                 year: 2019,
-                isbn: '978-602-03-8888-2',
-                stock: 3,
-                shelf: '899.221 / Rak F-04',
+                isbn: '978-602-424-456-1',
+                stock: 2,
                 status: 'Tersedia',
+                shelf: '899.22 / Rak A-02',
                 color: 'from-amber-700 to-jogja-soganDark',
-                synopsis: 'Novel klasik Indonesia yang menyajikan potret sosial, tradisi lokal, dan kisah kemanusiaan yang mendalam dengan bahasa puitis.'
+                synopsis: 'Pujangga Mpu Prapanca mencatat kejayaan Majapahit, tata pemerintahan, serta kekayaan budaya Nusantara abad ke-14.'
             },
             {
                 id: 3,
+                title: 'Kraton Yogyakarta: Pusat Budaya & Filosofi Hidup',
+                author: 'KRT. H. Jatiningrat',
                 category: 'Budaya & Sejarah Jogja',
-                title: 'Sejarah Kabupaten Bantul & Gerakan Diponegoro',
-                author: 'KRT. Jatiningrat',
                 year: 2021,
-                isbn: '978-602-4567-03-5',
+                isbn: '978-602-386-789-2',
                 stock: 2,
+                status: 'Tersedia',
                 shelf: '959.82 / Rak B-03',
-                status: 'Dipinjam',
                 color: 'from-jogja-terracotta to-jogja-soganDark',
-                synopsis: 'Dokumentasi sejarah peran penting masyarakat Bantul dalam perjuangan Pangeran Diponegoro serta peninggalan bersejarah di wilayah Selarong dan sekitarnya.'
+                synopsis: 'Mengulas makna filosofis sumbu imajiner Yogyakarta, arsitektur pendopo, serta tradisi luhur Kasultanan Ngayogyakarta Hadiningrat.'
             },
             {
                 id: 4,
-                category: 'Sains & Pelajaran',
-                title: 'Fisika Modern & Aplikasi Energi Terbarukan',
-                author: 'Prof. Yohanes Surya',
-                year: 2024,
-                isbn: '978-623-0011-04-8',
-                stock: 6,
-                shelf: '530 / Rak S-02',
-                status: 'Tersedia',
+                title: 'Sejarah Bantul: Dari Mataram Kuno hingga Kotabumi',
+                author: 'Tim Sejarawan Bantul',
+                category: 'Budaya & Sejarah Jogja',
+                year: 2022,
+                isbn: '978-602-512-345-6',
+                stock: 1,
+                status: 'Dipinjam',
+                shelf: '959.82 / Rak B-04',
                 color: 'from-stone-700 to-jogja-soganDark',
-                synopsis: 'Membahas konsep fisika modern secara kontekstual dan mudah dipahami, dilengkapi studi kasus pemanfaatan energi surya dan angin di wilayah pesisir selatan Bantul.'
+                synopsis: 'Dokumentasi sejarah lokal Kabupaten Bantul, peran tokoh perjuangan, serta perkembangan seni gerabah dan batik tulis.'
             },
             {
                 id: 5,
-                category: 'Referensi & Ensiklopedia',
-                title: 'Ensiklopedia Batik Klasik Gaya Yogyakarta',
-                author: 'Tim Kurator Museum Batik',
-                year: 2022,
-                isbn: '978-602-9876-05-9',
-                stock: 2,
-                shelf: '746.6 / Rak R-01',
+                title: 'Fisika Dasar untuk SMA/MA Kelas XI',
+                author: 'Marthen Kanginan',
+                category: 'Sains & Pelajaran',
+                year: 2023,
+                isbn: '978-623-266-111-3',
+                stock: 8,
                 status: 'Tersedia',
-                color: 'from-yellow-800 to-jogja-soganDark',
-                synopsis: 'Panduan visual lengkap ratusan motif batik klasik Yogyakarta seperti Kawung, Parang, dan Sidomukti beserta filosofi warna sogan dan tata cara penggunaannya.'
+                shelf: '530 / Rak C-01',
+                color: 'from-jogja-sogan to-jogja-soganDark',
+                synopsis: 'Buku panduan konsep mekanika, fluida, termodinamika, dan gelombang lengkap dengan latihan soal serta eksperimen.'
             },
             {
                 id: 6,
-                category: 'Jurnal & Karya Siswa',
-                title: 'Antologi Cerpen Remaja SMAN 2 Bantul: Senja di Kartini',
-                author: 'Ekskul Literasi Prapanca',
-                year: 2025,
-                isbn: '978-623-5544-06-2',
-                stock: 5,
-                shelf: '899.221 / Rak K-02',
+                title: 'Ensiklopedia Wayang & Tokoh Pewayangan Jawa',
+                author: 'Purwadi',
+                category: 'Referensi & Ensiklopedia',
+                year: 2020,
+                isbn: '978-602-789-222-8',
+                stock: 2,
                 status: 'Tersedia',
-                color: 'from-jogja-soganMid to-stone-900',
-                synopsis: 'Kumpulan karya tulis fiksi terbaik siswa-siswi SMAN 2 Bantul yang mengangkat tema persahabatan, semangat belajar, dan kehidupan remaja di Yogyakarta.'
+                shelf: '039 / Rak R-01',
+                color: 'from-amber-700 to-jogja-soganDark',
+                synopsis: 'Referensi lengkap mengenai jenis wayang, lakon klasik, nilai pendidikan karakter, dan filosofi tokoh pewayangan.'
             },
             {
                 id: 7,
+                title: 'Laskar Pelangi',
+                author: 'Andrea Hirata',
                 category: 'Fiksi & Sastra',
-                title: 'Kakawin Nagarakretagama (Terjemahan & Anotasi)',
-                author: 'Mpu Prapanca',
-                year: 2020,
-                isbn: '978-602-7788-07-4',
-                stock: 3,
-                shelf: '899.222 / Rak F-01',
+                year: 2018,
+                isbn: '978-979-3062-79-2',
+                stock: 4,
                 status: 'Tersedia',
-                color: 'from-amber-800 to-stone-900',
-                synopsis: 'Karya sastra agung yang menjadi inspirasi nama Perpustakaan Budaya Prapanca. Menyajikan catatan sejarah, tata negara, dan kebudayaan Nusantara abad ke-14.'
+                shelf: '813 / Rak A-05',
+                color: 'from-jogja-terracotta to-jogja-soganDark',
+                synopsis: 'Novel inspiratif tentang perjuangan sepuluh anak Belitung dalam menempuh pendidikan dengan semangat pantang menyerah.'
             },
             {
                 id: 8,
-                category: 'Sains & Pelajaran',
-                title: 'Biologi Konservasi & Ekosistem Pesisir Parangtritis',
-                author: 'Dr. Ratna Dewi, M.Si.',
-                year: 2023,
-                isbn: '978-623-3322-08-1',
-                stock: 2,
-                shelf: '577 / Rak S-05',
-                status: 'Dipinjam',
-                color: 'from-jogja-terracotta to-stone-900',
-                synopsis: 'Buku referensi ilmiah mengenai keanekaragaman hayati gumuk pasir Parangtritis dan pentingnya pelestarian lingkungan pesisir selatan DIY.'
+                title: 'Antologi Cerpen & Puisi Siswa SMAN 2 Bantul',
+                author: 'Tim Literasi Budaya Prapanca',
+                category: 'Jurnal & Karya Siswa',
+                year: 2025,
+                isbn: '978-623-901-001-5',
+                stock: 5,
+                status: 'Tersedia',
+                shelf: '810 / Rak K-01',
+                color: 'from-stone-700 to-jogja-soganDark',
+                synopsis: 'Kumpulan karya kreatif siswa SMAN 2 Bantul yang mengangkat tema persahabatan, lingkungan, dan kearifan lokal Yogyakarta.'
             },
             {
                 id: 9,
-                category: 'Jurnal & Karya Siswa',
-                title: 'Buletin Riset Pelajar: Budaya & Teknologi Edisi XII',
-                author: 'KIR SMAN 2 Bantul',
-                year: 2026,
-                isbn: '978-623-9900-09-7',
-                stock: 4,
-                shelf: '050 / Rak K-04',
+                title: 'Kamus Besar Bahasa Indonesia (Edisi V)',
+                author: 'Badan Pengembangan & Pembinaan Bahasa',
+                category: 'Referensi & Ensiklopedia',
+                year: 2021,
+                isbn: '978-602-437-112-1',
+                stock: 3,
                 status: 'Tersedia',
-                color: 'from-jogja-sogan to-amber-950',
-                synopsis: 'Jurnal tahunan Kelompok Ilmiah Remaja (KIR) SMAN 2 Bantul yang memuat hasil penelitian sederhana seputar inovasi lokal dan pelestarian bahasa Jawa.'
+                shelf: '499.21 / Rak R-02',
+                color: 'from-jogja-sogan to-jogja-soganDark',
+                synopsis: 'Rujukan resmi kosakata bahasa Indonesia baku untuk keperluan penulisan ilmiah, karya tulis, dan pembelajaran.'
             }
         ];
+
+        // Data sampel realistis untuk laporan statistik visitor (beberapa hari, bulan, dan tahun)
+        function createDefaultVisitors() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const makeEntry = (y, m, d, hh, mm, name, email) => {
+                const dateObj = new Date(y, m - 1, d, hh, mm, 0);
+                return {
+                    id: `${y}${pad(m)}${pad(d)}${pad(hh)}${pad(mm)}_${Math.random().toString(36).slice(2, 6)}`,
+                    email,
+                    name,
+                    iso: dateObj.toISOString(),
+                    date: `${y}-${pad(m)}-${pad(d)}`,
+                    month: `${y}-${pad(m)}`,
+                    year: String(y),
+                    time: `${pad(hh)}:${pad(mm)}`
+                };
+            };
+            const curY = now.getFullYear();
+            const curM = now.getMonth() + 1;
+            const curD = now.getDate();
+            const prevD = Math.max(1, curD - 1);
+            const prevM = curM > 1 ? curM - 1 : 12;
+            const prevMY = curM > 1 ? curY : curY - 1;
+            return [
+                makeEntry(curY, curM, curD, 7, 35, 'Nadia Putri', 'nadia.putri@sma.belajar.id'),
+                makeEntry(curY, curM, curD, 8, 15, 'Raka Pratama', 'raka.pratama@gmail.com'),
+                makeEntry(curY, curM, curD, 10, 5, 'Siti Rahma', 'siti.rahma@sma.belajar.id'),
+                makeEntry(curY, curM, curD, 13, 20, 'Bima Sakti', 'bima.sakti@gmail.com'),
+                makeEntry(curY, curM, prevD, 9, 10, 'Larasati Dewi', 'laras.dewi@sma.belajar.id'),
+                makeEntry(curY, curM, prevD, 11, 45, 'Fajar Nugroho', 'fajar.n@gmail.com'),
+                makeEntry(curY, curM, 2, 8, 50, 'Ayu Lestari', 'ayu.lestari@sma.belajar.id'),
+                makeEntry(curY, curM, 5, 10, 30, 'Dimas Arya', 'dimas.arya@gmail.com'),
+                makeEntry(prevMY, prevM, 12, 9, 0, 'Hana Safira', 'hana.safira@sma.belajar.id'),
+                makeEntry(prevMY, prevM, 18, 13, 15, 'Galih Saputra', 'galih.s@gmail.com'),
+                makeEntry(curY - 1, 10, 14, 10, 0, 'Bagus Santoso', 'bagus.santoso@sma.belajar.id'),
+                makeEntry(curY - 1, 11, 22, 14, 25, 'Rina Kartika', 'rina.kartika@gmail.com')
+            ];
+        }
 
         function loadFromStorage(key, fallback) {
             try {
@@ -1100,6 +1332,12 @@
         let books = loadFromStorage(STORAGE_KEYS.books, JSON.parse(JSON.stringify(DEFAULT_BOOKS)));
         let siteSettings = loadFromStorage(STORAGE_KEYS.settings, { ...DEFAULT_SETTINGS });
         let isAdminLoggedIn = loadFromStorage(STORAGE_KEYS.adminSession, false);
+        let visitors = loadFromStorage(STORAGE_KEYS.visitors, null);
+        if (!Array.isArray(visitors)) {
+            visitors = createDefaultVisitors();
+            saveToStorage(STORAGE_KEYS.visitors, visitors);
+        }
+        let visitorReportMode = 'day';
         let confirmCallback = null;
 
         function getAdminPassword() {
@@ -1461,6 +1699,8 @@
         }
         function openAdminDashboard() {
             document.getElementById('adminDashboardModal').classList.remove('hidden');
+            initVisitorReportInputs();
+            updateVisitorStatCards();
             switchAdminTab('books');
             renderAdminBooks();
             loadSettingsToForm();
@@ -1472,11 +1712,13 @@
         function switchAdminTab(tab) {
             const panels = {
                 books: document.getElementById('adminPanelBooks'),
+                visitors: document.getElementById('adminPanelVisitors'),
                 info: document.getElementById('adminPanelInfo'),
                 security: document.getElementById('adminPanelSecurity')
             };
             const btns = {
                 books: document.getElementById('adminTabBooks'),
+                visitors: document.getElementById('adminTabVisitors'),
                 info: document.getElementById('adminTabInfo'),
                 security: document.getElementById('adminTabSecurity')
             };
@@ -1489,7 +1731,258 @@
                     btns[k].className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold text-jogja-muted hover:text-jogja-soganDark flex items-center gap-2 whitespace-nowrap';
                 }
             });
+            if (tab === 'visitors') {
+                updateVisitorStatCards();
+                renderVisitorReport();
+            }
             lucide.createIcons();
+        }
+
+        // ================= LOGIKA VISITOR TRACKING & LAPORAN =================
+        function openVisitorModal() {
+            document.getElementById('visitorEmailInput').value = '';
+            document.getElementById('visitorNameInput').value = '';
+            document.getElementById('visitorModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('visitorEmailInput').focus(), 100);
+            lucide.createIcons();
+        }
+        function closeVisitorModal() {
+            document.getElementById('visitorModal').classList.add('hidden');
+        }
+        function handleVisitorSubmit(e) {
+            e.preventDefault();
+            const email = document.getElementById('visitorEmailInput').value.trim().toLowerCase();
+            const name = document.getElementById('visitorNameInput').value.trim() || 'Pengunjung';
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                showToast('Format email tidak valid. Silakan periksa kembali.');
+                return;
+            }
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const y = now.getFullYear();
+            const m = pad(now.getMonth() + 1);
+            const d = pad(now.getDate());
+            const hh = pad(now.getHours());
+            const mm = pad(now.getMinutes());
+            const entry = {
+                id: `${y}${m}${d}${hh}${mm}_${Math.random().toString(36).slice(2, 6)}`,
+                email,
+                name,
+                iso: now.toISOString(),
+                date: `${y}-${m}-${d}`,
+                month: `${y}-${m}`,
+                year: String(y),
+                time: `${hh}:${mm}`
+            };
+            visitors.unshift(entry);
+            saveToStorage(STORAGE_KEYS.visitors, visitors);
+            closeVisitorModal();
+            updateVisitorStatCards();
+            if (!document.getElementById('adminPanelVisitors').classList.contains('hidden')) {
+                renderVisitorReport();
+            }
+            showToast(`Terima kasih, ${name}! Kunjungan Anda telah tercatat.`);
+        }
+
+        function getTodayParts() {
+            const now = new Date();
+            const pad = n => String(n).padStart(2, '0');
+            const y = now.getFullYear();
+            const m = pad(now.getMonth() + 1);
+            const d = pad(now.getDate());
+            return { y: String(y), month: `${y}-${m}`, date: `${y}-${m}-${d}` };
+        }
+
+        function updateVisitorStatCards() {
+            const { y, month, date } = getTodayParts();
+            document.getElementById('statToday').textContent = visitors.filter(v => v.date === date).length;
+            document.getElementById('statMonth').textContent = visitors.filter(v => v.month === month).length;
+            document.getElementById('statYear').textContent = visitors.filter(v => v.year === y).length;
+            document.getElementById('statTotal').textContent = visitors.length;
+            const footerTotal = document.getElementById('footerVisitorTotal');
+            if (footerTotal) footerTotal.textContent = visitors.length;
+        }
+
+        function initVisitorReportInputs() {
+            const { y, month, date } = getTodayParts();
+            const dateInput = document.getElementById('visitorDateInput');
+            const monthInput = document.getElementById('visitorMonthInput');
+            const yearSelect = document.getElementById('visitorYearSelect');
+            if (!dateInput.value) dateInput.value = date;
+            if (!monthInput.value) monthInput.value = month;
+
+            const yearsSet = new Set([y, String(Number(y) - 1), ...visitors.map(v => v.year)]);
+            const years = Array.from(yearsSet).sort((a, b) => Number(b) - Number(a));
+            const prevVal = yearSelect.value;
+            yearSelect.innerHTML = years.map(yr => `<option value="${yr}">${yr}</option>`).join('');
+            yearSelect.value = years.includes(prevVal) ? prevVal : y;
+        }
+
+        function setVisitorReportMode(mode) {
+            visitorReportMode = mode;
+            const map = { day: 'vModeDay', month: 'vModeMonth', year: 'vModeYear' };
+            Object.keys(map).forEach(k => {
+                const el = document.getElementById(map[k]);
+                if (k === mode) {
+                    el.className = 'v-mode-btn px-4 py-2 rounded-xl text-xs font-bold bg-jogja-soganDark text-amber-50 border border-jogja-gold/40 transition';
+                } else {
+                    el.className = 'v-mode-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white text-jogja-text border border-amber-200 hover:bg-amber-50 transition';
+                }
+            });
+            document.getElementById('visitorDateInput').classList.toggle('hidden', mode !== 'day');
+            document.getElementById('visitorMonthInput').classList.toggle('hidden', mode !== 'month');
+            document.getElementById('visitorYearSelect').classList.toggle('hidden', mode !== 'year');
+            renderVisitorReport();
+        }
+
+        function getFilteredPeriodVisitors() {
+            let periodList = [];
+            let periodLabel = '';
+            if (visitorReportMode === 'day') {
+                const val = document.getElementById('visitorDateInput').value;
+                periodList = visitors.filter(v => v.date === val);
+                periodLabel = val || '-';
+            } else if (visitorReportMode === 'month') {
+                const val = document.getElementById('visitorMonthInput').value;
+                periodList = visitors.filter(v => v.month === val);
+                periodLabel = val || '-';
+            } else {
+                const val = document.getElementById('visitorYearSelect').value;
+                periodList = visitors.filter(v => v.year === val);
+                periodLabel = `Tahun ${val}`;
+            }
+            return { periodList, periodLabel };
+        }
+
+        function renderVisitorReport() {
+            const { periodList, periodLabel } = getFilteredPeriodVisitors();
+            const uniqueEmails = new Set(periodList.map(v => v.email.toLowerCase())).size;
+
+            document.getElementById('reportPeriodCount').textContent = periodList.length;
+            document.getElementById('reportUniqueEmails').textContent = uniqueEmails;
+            document.getElementById('reportPeriodLabel').textContent = periodLabel;
+
+            renderVisitorBarChart(periodList);
+
+            const kw = (document.getElementById('visitorSearchInput').value || '').toLowerCase();
+            const tableList = periodList
+                .filter(v => v.email.toLowerCase().includes(kw) || (v.name || '').toLowerCase().includes(kw))
+                .sort((a, b) => (b.iso || '').localeCompare(a.iso || ''));
+
+            document.getElementById('visitorTableCount').textContent = tableList.length;
+            const tbody = document.getElementById('visitorTableBody');
+            tbody.innerHTML = '';
+
+            if (tableList.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="px-4 py-6 text-center text-jogja-muted text-xs">Belum ada data kunjungan pada periode ini.</td></tr>`;
+                return;
+            }
+
+            tableList.forEach((v, idx) => {
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-jogja-mori/60 transition';
+                tr.innerHTML = `
+                    <td class="px-4 py-2.5 text-jogja-muted font-semibold">${idx + 1}</td>
+                    <td class="px-4 py-2.5 whitespace-nowrap text-jogja-soganDark font-medium">${v.date} <span class="text-jogja-muted">${v.time}</span></td>
+                    <td class="px-4 py-2.5 font-semibold text-jogja-soganDark">${v.name || 'Pengunjung'}</td>
+                    <td class="px-4 py-2.5 text-jogja-sogan break-all">${v.email}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function renderVisitorBarChart(periodList) {
+            const chart = document.getElementById('visitorBarChart');
+            const sub = document.getElementById('chartSubtitle');
+            let buckets = [];
+
+            if (visitorReportMode === 'day') {
+                sub.textContent = 'Distribusi kunjungan per jam (00–23)';
+                const counts = Array(24).fill(0);
+                periodList.forEach(v => {
+                    const h = parseInt((v.time || '00:00').split(':')[0], 10);
+                    if (!isNaN(h) && h >= 0 && h < 24) counts[h]++;
+                });
+                buckets = counts.map((c, h) => ({ label: String(h).padStart(2, '0'), count: c }));
+            } else if (visitorReportMode === 'month') {
+                sub.textContent = 'Distribusi kunjungan per tanggal';
+                const val = document.getElementById('visitorMonthInput').value || getTodayParts().month;
+                const [y, m] = val.split('-').map(Number);
+                const daysInMonth = new Date(y, m, 0).getDate();
+                const counts = Array(daysInMonth).fill(0);
+                periodList.forEach(v => {
+                    const d = parseInt((v.date || '').split('-')[2], 10);
+                    if (!isNaN(d) && d >= 1 && d <= daysInMonth) counts[d - 1]++;
+                });
+                buckets = counts.map((c, i) => ({ label: String(i + 1), count: c }));
+            } else {
+                sub.textContent = 'Distribusi kunjungan per bulan (Jan–Des)';
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
+                const counts = Array(12).fill(0);
+                periodList.forEach(v => {
+                    const m = parseInt((v.month || '').split('-')[1], 10);
+                    if (!isNaN(m) && m >= 1 && m <= 12) counts[m - 1]++;
+                });
+                buckets = counts.map((c, i) => ({ label: monthNames[i], count: c }));
+            }
+
+            const maxVal = Math.max(1, ...buckets.map(b => b.count));
+            chart.innerHTML = buckets.map(b => {
+                const pct = Math.round((b.count / maxVal) * 100);
+                const barHeight = b.count > 0 ? Math.max(10, pct) : 2;
+                const barColor = b.count > 0
+                    ? 'bg-gradient-to-t from-jogja-soganDark via-jogja-sogan to-jogja-gold'
+                    : 'bg-amber-200/50';
+                return `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full min-w-[14px] group" title="${b.label}: ${b.count} kunjungan">
+                        <span class="text-[10px] font-bold text-jogja-soganDark mb-1 ${b.count > 0 ? 'opacity-100' : 'opacity-0'}">${b.count}</span>
+                        <div class="w-full rounded-t-md transition-all duration-300 ${barColor}" style="height: ${barHeight}%;"></div>
+                        <span class="text-[9px] text-jogja-muted mt-1.5 font-medium">${b.label}</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportVisitorsCSV() {
+            const { periodList, periodLabel } = getFilteredPeriodVisitors();
+            if (periodList.length === 0) {
+                showToast('Tidak ada data visitor pada periode ini untuk diekspor.');
+                return;
+            }
+            const header = ['No', 'Tanggal', 'Jam', 'Nama', 'Email'];
+            const rows = periodList.map((v, i) => [
+                i + 1,
+                v.date,
+                v.time,
+                `"${(v.name || 'Pengunjung').replace(/"/g, '""')}"`,
+                `"${v.email.replace(/"/g, '""')}"`
+            ]);
+            const csv = [header.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `laporan-visitor-${visitorReportMode}-${periodLabel.replace(/\s+/g, '_')}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('Laporan CSV berhasil diunduh.');
+        }
+
+        function confirmClearVisitors() {
+            openConfirmModal(
+                'Hapus Riwayat Visitor',
+                'Yakin ingin mengosongkan seluruh data kunjungan visitor dari browser ini?',
+                () => {
+                    visitors = [];
+                    saveToStorage(STORAGE_KEYS.visitors, visitors);
+                    updateVisitorStatCards();
+                    renderVisitorReport();
+                    showToast('Riwayat visitor telah dikosongkan.');
+                }
+            );
         }
 
         // CRUD Buku
@@ -1718,6 +2211,7 @@
         document.addEventListener('DOMContentLoaded', () => {
             applySiteSettings();
             renderBooks(books);
+            updateVisitorStatCards();
             lucide.createIcons();
         });
     </script>
