@@ -1,0 +1,1725 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budaya Prapanca — Perpustakaan SMAN 2 Bantul</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        jogja: {
+                            soganDark: '#3B2313',
+                            sogan: '#5C3A21',
+                            soganMid: '#4A2E19',
+                            terracotta: '#8C5A3C',
+                            gold: '#C99A2E',
+                            goldLight: '#D4AF37',
+                            mori: '#FBF7F0',
+                            text: '#2D1F14',
+                            muted: '#6B5B4D'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi scrollbar bernuansa sogan emas */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FBF7F0; }
+        ::-webkit-scrollbar-thumb { background: #5C3A21; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #C99A2E; }
+
+        /* Animasi dropdown desktop */
+        .dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.2s ease;
+        }
+
+        /* Pola Batik Kawung Halus */
+        .batik-pattern {
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23D4AF37' stroke-width='0.8' stroke-opacity='0.22'%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='0' cy='0' r='12'/%3E%3Ccircle cx='60' cy='0' r='12'/%3E%3Ccircle cx='0' cy='60' r='12'/%3E%3Ccircle cx='60' cy='60' r='12'/%3E%3Cpath d='M30 18 L34 30 L30 42 L26 30 Z' fill='%23D4AF37' fill-opacity='0.08'/%3E%3Cpath d='M18 30 L30 26 L42 30 L30 34 Z' fill='%23D4AF37' fill-opacity='0.08'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Garis aksen emas tipis khas keraton */
+        .gold-divider {
+            height: 2px;
+            background: linear-gradient(90deg, transparent 0%, #C99A2E 20%, #D4AF37 50%, #C99A2E 80%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-jogja-mori text-jogja-text font-sans antialiased">
+
+    <!-- 1. TOP BAR KONTAK -->
+    <div class="bg-jogja-soganDark text-amber-50 text-xs sm:text-sm py-2.5 border-b border-jogja-gold/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-4">
+                <a id="topPhoneLink" href="tel:085869551488" class="flex items-center gap-1.5 hover:text-jogja-goldLight transition">
+                    <i data-lucide="phone" class="w-3.5 h-3.5 text-jogja-goldLight"></i>
+                    <span id="topPhoneText">085869551488</span>
+                </a>
+                <a id="topWaLink" href="https://wa.me/6285869551488" target="_blank" rel="noopener" class="hidden sm:flex items-center gap-1.5 hover:text-jogja-goldLight transition">
+                    <i data-lucide="message-circle" class="w-3.5 h-3.5 text-jogja-goldLight"></i>
+                    <span>WhatsApp</span>
+                </a>
+                <a id="topEmailLink" href="mailto:budayaprapanca@gmail.com" class="flex items-center gap-1.5 hover:text-jogja-goldLight transition">
+                    <i data-lucide="mail" class="w-3.5 h-3.5 text-jogja-goldLight"></i>
+                    <span id="topEmailText">budayaprapanca@gmail.com</span>
+                </a>
+            </div>
+            <!-- Area User / Login & Admin -->
+            <div class="flex items-center gap-2">
+                <button onclick="openAdminGate()" class="flex items-center gap-1.5 bg-white/10 hover:bg-jogja-gold hover:text-jogja-soganDark border border-jogja-gold/40 px-3 py-1 rounded-full font-semibold transition duration-200">
+                    <i data-lucide="shield" class="w-3.5 h-3.5"></i>
+                    <span id="topAdminBtnText">Admin</span>
+                </button>
+                <div id="authArea" class="flex items-center gap-3">
+                    <button onclick="openAuthModal('login')" class="flex items-center gap-1.5 bg-jogja-gold/20 hover:bg-jogja-gold hover:text-jogja-soganDark border border-jogja-gold/50 px-3.5 py-1 rounded-full font-semibold transition duration-200">
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                        <span>Login / Daftar Anggota</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BANNER PENGUMUMAN DINAMIS (Dikelola dari Panel Admin) -->
+    <div id="announcementBar" class="hidden bg-jogja-gold text-jogja-soganDark text-xs sm:text-sm font-semibold py-2 px-4 border-b border-jogja-sogan/20">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-center">
+            <i data-lucide="megaphone" class="w-4 h-4 shrink-0"></i>
+            <span id="announcementText"></span>
+        </div>
+    </div>
+
+    <!-- 2. NAVBAR UTAMA STICKY -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-jogja-gold/25">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo SVG Budaya Prapanca bernuansa Jogja -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-jogja-soganDark to-jogja-sogan flex items-center justify-center shadow-md border border-jogja-gold/40 group-hover:scale-105 transition">
+                        <!-- Ikon Buku + Aksen Gunungan/Mahkota Emas Tipis -->
+                        <svg viewBox="0 0 40 40" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Gunungan silhouette halus -->
+                            <path d="M20 4L27 16H13L20 4Z" stroke="#D4AF37" stroke-width="1.5" fill="#C99A2E" fill-opacity="0.25"/>
+                            <circle cx="20" cy="11.5" r="1.5" fill="#D4AF37"/>
+                            <!-- Buku terbuka -->
+                            <path d="M8 21C12 19.5 16.5 20 20 22.5C23.5 20 28 19.5 32 21V33C28 31.5 23.5 32 20 34.5C16.5 32 12 31.5 8 33V21Z" stroke="#FBF7F0" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M20 22.5V34.5" stroke="#D4AF37" stroke-width="1.5"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-xl font-serif font-extrabold text-jogja-soganDark tracking-tight leading-none">
+                            Budaya <span class="text-jogja-gold">Prapanca</span>
+                        </span>
+                        <span class="text-[11px] font-semibold text-jogja-muted tracking-wide mt-1">Perpustakaan SMAN 2 Bantul</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#beranda" class="text-sm font-bold text-jogja-sogan hover:text-jogja-gold transition">Beranda</a>
+                    <a href="#katalog" class="text-sm font-semibold text-jogja-text hover:text-jogja-sogan transition">Katalog Koleksi</a>
+                    <a href="#layanan" class="text-sm font-semibold text-jogja-text hover:text-jogja-sogan transition">Alur Layanan</a>
+                    
+                    <!-- Dropdown Bantuan -->
+                    <div class="relative dropdown">
+                        <button class="flex items-center gap-1 text-sm font-semibold text-jogja-text hover:text-jogja-sogan transition py-2">
+                            <span>Bantuan</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-jogja-gold"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-1 w-60 bg-white rounded-xl shadow-xl border border-jogja-gold/25 py-2 z-50">
+                            <button onclick="openHelpModal('tentang')" class="w-full text-left px-4 py-2.5 text-sm text-jogja-text hover:bg-jogja-mori hover:text-jogja-sogan flex items-center gap-2.5 transition">
+                                <i data-lucide="info" class="w-4 h-4 text-jogja-gold"></i> Tentang Kami
+                            </button>
+                            <button onclick="openHelpModal('aturan')" class="w-full text-left px-4 py-2.5 text-sm text-jogja-text hover:bg-jogja-mori hover:text-jogja-sogan flex items-center gap-2.5 transition">
+                                <i data-lucide="scroll-text" class="w-4 h-4 text-jogja-gold"></i> Aturan &amp; Tata Tertib
+                            </button>
+                            <button onclick="openHelpModal('pinjam')" class="w-full text-left px-4 py-2.5 text-sm text-jogja-text hover:bg-jogja-mori hover:text-jogja-sogan flex items-center gap-2.5 transition">
+                                <i data-lucide="book-key" class="w-4 h-4 text-jogja-gold"></i> Cara Pinjam &amp; Registrasi
+                            </button>
+                            <button onclick="openHelpModal('tim')" class="w-full text-left px-4 py-2.5 text-sm text-jogja-text hover:bg-jogja-mori hover:text-jogja-sogan flex items-center gap-2.5 transition">
+                                <i data-lucide="users" class="w-4 h-4 text-jogja-gold"></i> Pustakawan / Tim
+                            </button>
+                            <button onclick="openHelpModal('qa')" class="w-full text-left px-4 py-2.5 text-sm text-jogja-text hover:bg-jogja-mori hover:text-jogja-sogan flex items-center gap-2.5 transition">
+                                <i data-lucide="help-circle" class="w-4 h-4 text-jogja-gold"></i> Q&amp;A
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Global Search Trigger -->
+                    <button onclick="openSearchOverlay()" class="p-2.5 rounded-full bg-jogja-mori text-jogja-sogan border border-jogja-gold/40 hover:bg-jogja-sogan hover:text-jogja-goldLight transition" title="Cari Koleksi">
+                        <i data-lucide="search" class="w-4 h-4"></i>
+                    </button>
+                </nav>
+
+                <!-- Mobile Menu Buttons -->
+                <div class="flex md:hidden items-center gap-2">
+                    <button onclick="openSearchOverlay()" class="p-2 rounded-lg bg-jogja-mori text-jogja-sogan border border-jogja-gold/30">
+                        <i data-lucide="search" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 rounded-lg bg-jogja-soganDark text-jogja-goldLight">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-jogja-gold/20 px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-bold text-jogja-sogan bg-jogja-mori">Beranda</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-jogja-text hover:bg-jogja-mori">Katalog Koleksi</a>
+            <a href="#layanan" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-lg text-sm font-semibold text-jogja-text hover:bg-jogja-mori">Alur Layanan</a>
+            <div class="border-t border-amber-100 pt-2 mt-2">
+                <p class="px-3 text-xs font-bold uppercase text-jogja-terracotta tracking-wider mb-1">Bantuan</p>
+                <button onclick="openHelpModal('tentang'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-jogja-text hover:bg-jogja-mori rounded-lg">Tentang Kami</button>
+                <button onclick="openHelpModal('aturan'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-jogja-text hover:bg-jogja-mori rounded-lg">Aturan &amp; Tata Tertib</button>
+                <button onclick="openHelpModal('pinjam'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-jogja-text hover:bg-jogja-mori rounded-lg">Cara Pinjam &amp; Registrasi</button>
+                <button onclick="openHelpModal('tim'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-jogja-text hover:bg-jogja-mori rounded-lg">Pustakawan / Tim</button>
+                <button onclick="openHelpModal('qa'); toggleMobileMenu()" class="w-full text-left px-3 py-2 text-sm text-jogja-text hover:bg-jogja-mori rounded-lg">Q&amp;A</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. HERO BREADCRUMB / BANNER -->
+    <section id="beranda" class="relative bg-gradient-to-br from-jogja-sogan via-jogja-soganMid to-jogja-soganDark text-white py-16 sm:py-20 overflow-hidden">
+        <!-- Ornamen Batik Kawung Transparan -->
+        <div class="absolute inset-0 batik-pattern opacity-60"></div>
+        <!-- Aksen Garis Emas Tipis Atas & Bawah -->
+        <div class="absolute top-0 left-0 right-0 gold-divider"></div>
+        <div class="absolute bottom-0 left-0 right-0 gold-divider"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jogja-gold/15 border border-jogja-gold/40 text-jogja-goldLight text-xs font-semibold tracking-widest uppercase">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                Portal Resmi Perpustakaan Sekolah
+            </div>
+            <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-amber-50">
+                Perpustakaan Budaya Prapanca
+            </h1>
+            <p class="text-base sm:text-xl text-amber-100/90 font-medium max-w-2xl mx-auto italic font-serif">
+                SMAN 2 Bantul — Merawat Literasi, Menjaga Budaya
+            </p>
+            <nav class="flex justify-center items-center gap-2 text-xs sm:text-sm text-amber-200/80 pt-2" aria-label="Breadcrumb">
+                <a href="#beranda" class="hover:text-jogja-goldLight transition flex items-center gap-1">
+                    <i data-lucide="home" class="w-3.5 h-3.5"></i> Beranda
+                </a>
+                <i data-lucide="chevron-right" class="w-3.5 h-3.5 opacity-60"></i>
+                <span class="text-jogja-goldLight font-semibold">Katalog &amp; Layanan Digital</span>
+            </nav>
+        </div>
+    </section>
+
+    <!-- 4. TENTANG PERPUSTAKAAN (2 KOLOM) -->
+    <section class="py-16 sm:py-20 bg-white border-b border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Kolom Kiri -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-jogja-mori border border-jogja-gold/40 text-jogja-sogan text-xs font-bold uppercase tracking-wider">
+                        <i data-lucide="landmark" class="w-3.5 h-3.5 text-jogja-gold"></i>
+                        Pusat Literasi &amp; Budaya
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-extrabold text-jogja-soganDark leading-tight">
+                        Harmoni Ilmu Pengetahuan &amp; Kearifan Yogyakarta
+                    </h2>
+                    <p class="text-jogja-muted text-base leading-relaxed">
+                        <strong>Perpustakaan Budaya Prapanca</strong> merupakan jantung literasi di <strong>SMAN 2 Bantul</strong>. Terinspirasi dari semangat pujangga besar Mpu Prapanca, kami menghadirkan ruang belajar yang nyaman sekaligus melestarikan khazanah budaya, sejarah, dan sastra Yogyakarta bagi seluruh warga sekolah.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="openHelpModal('tentang')" class="inline-flex items-center gap-2 bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-semibold px-6 py-3 rounded-xl shadow-md border border-jogja-gold/40 transition">
+                            <span>Selengkapnya</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4 text-jogja-goldLight"></i>
+                        </button>
+                        <a href="#katalog" class="inline-flex items-center gap-2 bg-jogja-gold hover:bg-jogja-goldLight text-jogja-soganDark font-bold px-6 py-3 rounded-xl shadow-sm transition">
+                            <span>Jelajahi Koleksi</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Ilustrasi SVG Modern Perpustakaan & Budaya Jogja -->
+                <div class="lg:col-span-7">
+                    <div class="relative bg-jogja-mori rounded-3xl p-6 sm:p-8 border border-jogja-gold/30 shadow-lg">
+                        <!-- Badge Mengambang -->
+                        <div class="hidden sm:flex absolute -top-5 -right-4 bg-white p-3.5 rounded-2xl shadow-lg border border-jogja-gold/30 items-center gap-3 z-10">
+                            <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-jogja-gold">
+                                <i data-lucide="award" class="w-6 h-6"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-jogja-muted font-medium">Ruang Baca Nyaman</p>
+                                <p class="text-sm font-bold text-jogja-soganDark">Nuansa Heritage Jogja</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-2xl shadow-sm border border-amber-100 overflow-hidden">
+                            <div class="bg-jogja-soganDark px-5 py-3 flex items-center justify-between border-b border-jogja-gold/40">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-jogja-gold"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-jogja-terracotta"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-amber-100"></span>
+                                </div>
+                                <span class="text-[11px] text-amber-200 font-medium tracking-wide">pustaka.budayaprapanca.sch.id</span>
+                            </div>
+                            <div class="p-6 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                                <!-- Ilustrasi SVG Pendopo / Buku / Gunungan -->
+                                <div class="bg-gradient-to-br from-jogja-sogan to-jogja-soganDark rounded-xl p-5 flex items-center justify-center aspect-square border border-jogja-gold/30">
+                                    <svg viewBox="0 0 220 220" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                                        <!-- Atap Joglo Modern -->
+                                        <path d="M110 28 L165 78 L195 95 L25 95 L55 78 Z" fill="#C99A2E" fill-opacity="0.22" stroke="#D4AF37" stroke-width="2.5" stroke-linejoin="round"/>
+                                        <path d="M110 28 L110 95" stroke="#D4AF37" stroke-width="1.5" stroke-dasharray="4 4"/>
+                                        <!-- Pilar Pendopo -->
+                                        <rect x="48" y="95" width="8" height="80" fill="#D4AF37" fill-opacity="0.8"/>
+                                        <rect x="164" y="95" width="8" height="80" fill="#D4AF37" fill-opacity="0.8"/>
+                                        <!-- Rak & Buku -->
+                                        <rect x="70" y="108" width="80" height="67" rx="4" fill="#FBF7F0" fill-opacity="0.12" stroke="#FBF7F0" stroke-width="1.5"/>
+                                        <line x1="70" y1="142" x2="150" y2="142" stroke="#FBF7F0" stroke-width="1.5"/>
+                                        <!-- Baris Buku Atas -->
+                                        <rect x="78" y="116" width="10" height="26" rx="1.5" fill="#D4AF37"/>
+                                        <rect x="91" y="119" width="9" height="23" rx="1.5" fill="#8C5A3C"/>
+                                        <rect x="103" y="114" width="11" height="28" rx="1.5" fill="#FBF7F0"/>
+                                        <rect x="117" y="120" width="8" height="22" rx="1.5" fill="#C99A2E"/>
+                                        <rect x="128" y="115" width="12" height="27" rx="1.5" fill="#8C5A3C"/>
+                                        <!-- Baris Buku Bawah -->
+                                        <rect x="78" y="150" width="12" height="25" rx="1.5" fill="#8C5A3C"/>
+                                        <rect x="93" y="148" width="10" height="27" rx="1.5" fill="#FBF7F0"/>
+                                        <rect x="106" y="152" width="9" height="23" rx="1.5" fill="#D4AF37"/>
+                                        <rect x="118" y="149" width="11" height="26" rx="1.5" fill="#C99A2E"/>
+                                        <rect x="132" y="151" width="10" height="24" rx="1.5" fill="#FBF7F0"/>
+                                        <!-- Dasar -->
+                                        <rect x="20" y="175" width="180" height="10" rx="3" fill="#D4AF37"/>
+                                    </svg>
+                                </div>
+                                <!-- Statistik Koleksi -->
+                                <div class="space-y-4">
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2.5 rounded-xl bg-jogja-mori text-jogja-sogan border border-jogja-gold/30">
+                                            <i data-lucide="library" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-2xl font-extrabold text-jogja-soganDark">8.500+</p>
+                                            <p class="text-xs text-jogja-muted">Judul Buku &amp; Koleksi</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2.5 rounded-xl bg-amber-50 text-jogja-gold border border-jogja-gold/30">
+                                            <i data-lucide="scroll" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-2xl font-extrabold text-jogja-soganDark">450+</p>
+                                            <p class="text-xs text-jogja-muted">Arsip Budaya &amp; Sejarah Jogja</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center gap-3">
+                                        <div class="p-2.5 rounded-xl bg-orange-50 text-jogja-terracotta border border-orange-200">
+                                            <i data-lucide="clock" class="w-5 h-5"></i>
+                                        </div>
+                                        <div>
+                                            <p class="text-sm font-bold text-jogja-soganDark">Senin – Jumat</p>
+                                            <p class="text-xs text-jogja-muted">07.00 – 15.30 WIB</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. ALUR LAYANAN (4 LANGKAH) -->
+    <section id="layanan" class="py-16 bg-jogja-mori batik-pattern border-b border-amber-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="text-xs font-bold uppercase tracking-widest text-jogja-terracotta">Panduan Pemustaka</span>
+                <h2 class="font-serif text-2xl sm:text-4xl font-extrabold text-jogja-soganDark mt-2">Alur Layanan Perpustakaan</h2>
+                <div class="w-24 gold-divider mx-auto mt-3"></div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Langkah 1 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-jogja-gold/25 hover:border-jogja-gold hover:shadow-lg transition group relative">
+                    <span class="absolute top-4 right-5 font-serif text-4xl font-bold text-jogja-mori group-hover:text-amber-100 transition">01</span>
+                    <div class="w-12 h-12 rounded-xl bg-jogja-mori text-jogja-sogan border border-jogja-gold/30 flex items-center justify-center mb-4 group-hover:bg-jogja-sogan group-hover:text-jogja-goldLight transition">
+                        <i data-lucide="search" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-jogja-soganDark mb-2">Cari Koleksi</h3>
+                    <p class="text-sm text-jogja-muted leading-relaxed">Temukan buku berdasarkan judul, pengarang, kategori, atau kode rak melalui katalog online.</p>
+                </div>
+
+                <!-- Langkah 2 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-jogja-gold/25 hover:border-jogja-gold hover:shadow-lg transition group relative">
+                    <span class="absolute top-4 right-5 font-serif text-4xl font-bold text-jogja-mori group-hover:text-amber-100 transition">02</span>
+                    <div class="w-12 h-12 rounded-xl bg-jogja-mori text-jogja-sogan border border-jogja-gold/30 flex items-center justify-center mb-4 group-hover:bg-jogja-sogan group-hover:text-jogja-goldLight transition">
+                        <i data-lucide="user-check" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-jogja-soganDark mb-2">Daftar / Masuk Anggota</h3>
+                    <p class="text-sm text-jogja-muted leading-relaxed">Gunakan NIS/Akun Belajar.id untuk masuk dan mengakses fitur reservasi buku.</p>
+                </div>
+
+                <!-- Langkah 3 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-jogja-gold/25 hover:border-jogja-gold hover:shadow-lg transition group relative">
+                    <span class="absolute top-4 right-5 font-serif text-4xl font-bold text-jogja-mori group-hover:text-amber-100 transition">03</span>
+                    <div class="w-12 h-12 rounded-xl bg-jogja-mori text-jogja-sogan border border-jogja-gold/30 flex items-center justify-center mb-4 group-hover:bg-jogja-sogan group-hover:text-jogja-goldLight transition">
+                        <i data-lucide="book-open" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-jogja-soganDark mb-2">Pinjam &amp; Baca</h3>
+                    <p class="text-sm text-jogja-muted leading-relaxed">Tunjukkan bukti reservasi kepada pustakawan atau baca langsung di ruang baca heritage.</p>
+                </div>
+
+                <!-- Langkah 4 -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-jogja-gold/25 hover:border-jogja-gold hover:shadow-lg transition group relative">
+                    <span class="absolute top-4 right-5 font-serif text-4xl font-bold text-jogja-mori group-hover:text-amber-100 transition">04</span>
+                    <div class="w-12 h-12 rounded-xl bg-amber-50 text-jogja-gold border border-jogja-gold/40 flex items-center justify-center mb-4 group-hover:bg-jogja-gold group-hover:text-jogja-soganDark transition">
+                        <i data-lucide="message-square-heart" class="w-6 h-6"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-jogja-soganDark mb-2">Kembalikan &amp; Ulas</h3>
+                    <p class="text-sm text-jogja-muted leading-relaxed">Kembalikan tepat waktu dan bagikan ulasan singkat untuk menginspirasi pembaca lain.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. KATALOG KOLEKSI & BUKU -->
+    <section id="katalog" class="py-16 sm:py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-jogja-terracotta">Koleksi Unggulan</span>
+                    <h2 class="font-serif text-2xl sm:text-4xl font-extrabold text-jogja-soganDark mt-2">Katalog Buku &amp; Arsip</h2>
+                </div>
+                <!-- Pencarian Real-time -->
+                <div class="relative w-full md:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-jogja-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="bookSearchInput" oninput="filterBooks()" placeholder="Cari judul, pengarang, atau rak..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-amber-200 bg-jogja-mori/50 text-sm text-jogja-text focus:outline-none focus:ring-2 focus:ring-jogja-gold focus:border-jogja-gold transition">
+                </div>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div id="categoryFilters" class="flex flex-wrap gap-2 mb-9">
+                <button data-category="Semua" onclick="setCategory('Semua')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-soganDark text-amber-50 border border-jogja-gold/40 transition">Semua</button>
+                <button data-category="Fiksi & Sastra" onclick="setCategory('Fiksi & Sastra')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-mori text-jogja-text hover:bg-amber-100 transition">Fiksi &amp; Sastra</button>
+                <button data-category="Budaya & Sejarah Jogja" onclick="setCategory('Budaya & Sejarah Jogja')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-mori text-jogja-text hover:bg-amber-100 transition">Budaya &amp; Sejarah Jogja</button>
+                <button data-category="Sains & Pelajaran" onclick="setCategory('Sains & Pelajaran')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-mori text-jogja-text hover:bg-amber-100 transition">Sains &amp; Pelajaran</button>
+                <button data-category="Referensi & Ensiklopedia" onclick="setCategory('Referensi & Ensiklopedia')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-mori text-jogja-text hover:bg-amber-100 transition">Referensi &amp; Ensiklopedia</button>
+                <button data-category="Jurnal & Karya Siswa" onclick="setCategory('Jurnal & Karya Siswa')" class="cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-mori text-jogja-text hover:bg-amber-100 transition">Jurnal &amp; Karya Siswa</button>
+            </div>
+
+            <!-- Grid Kartu Buku (9 Koleksi) -->
+            <div id="bookGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Diisi dinamis oleh JavaScript -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="hidden text-center py-16 bg-jogja-mori rounded-2xl border border-dashed border-jogja-gold/50">
+                <i data-lucide="book-x" class="w-12 h-12 text-jogja-terracotta mx-auto mb-3"></i>
+                <h3 class="text-lg font-bold text-jogja-soganDark">Koleksi tidak ditemukan</h3>
+                <p class="text-sm text-jogja-muted mt-1">Silakan coba kata kunci atau kategori lain.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER KHAS JOGJA -->
+    <footer class="relative bg-jogja-soganDark text-amber-50/90 pt-14 pb-8 border-t-4 border-jogja-gold">
+        <div class="absolute inset-0 batik-pattern opacity-25 pointer-events-none"></div>
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-jogja-gold/25">
+                <!-- Identitas -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-lg bg-jogja-sogan border border-jogja-gold/50 flex items-center justify-center">
+                            <i data-lucide="book-marked" class="w-5 h-5 text-jogja-goldLight"></i>
+                        </div>
+                        <div>
+                            <span class="font-serif text-lg font-extrabold text-white block leading-none">Budaya <span class="text-jogja-goldLight">Prapanca</span></span>
+                            <span class="text-[11px] text-amber-200/80">Perpustakaan SMAN 2 Bantul</span>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed text-amber-100/80">
+                        Merawat tradisi literasi, memperluas cakrawala ilmu pengetahuan, dan melestarikan budaya luhur Yogyakarta untuk generasi penerus bangsa.
+                    </p>
+                </div>
+
+                <!-- Jam Layanan -->
+                <div>
+                    <h4 class="font-serif text-white font-bold text-lg mb-4 text-jogja-goldLight">Jam Layanan</h4>
+                    <ul class="space-y-2.5 text-sm text-amber-100/85">
+                        <li class="flex justify-between border-b border-jogja-gold/15 pb-1.5">
+                            <span>Senin – Kamis</span>
+                            <span class="font-semibold">07.00 – 15.30</span>
+                        </li>
+                        <li class="flex justify-between border-b border-jogja-gold/15 pb-1.5">
+                            <span>Jumat</span>
+                            <span class="font-semibold">07.00 – 14.00</span>
+                        </li>
+                        <li class="flex justify-between">
+                            <span>Sabtu – Minggu</span>
+                            <span class="text-jogja-goldLight font-semibold">Tutup</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Tautan Cepat -->
+                <div>
+                    <h4 class="font-serif text-white font-bold text-lg mb-4 text-jogja-goldLight">Tautan Cepat</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#beranda" class="hover:text-jogja-goldLight transition">Beranda</a></li>
+                        <li><a href="#katalog" class="hover:text-jogja-goldLight transition">Katalog Koleksi</a></li>
+                        <li><button onclick="openHelpModal('aturan')" class="hover:text-jogja-goldLight transition">Aturan &amp; Tata Tertib</button></li>
+                        <li><button onclick="openHelpModal('pinjam')" class="hover:text-jogja-goldLight transition">Cara Pinjam &amp; Registrasi</button></li>
+                        <li><button onclick="openHelpModal('qa')" class="hover:text-jogja-goldLight transition">Tanya Jawab (Q&amp;A)</button></li>
+                        <li><button onclick="openAdminGate()" class="hover:text-jogja-goldLight transition flex items-center gap-1.5"><i data-lucide="shield" class="w-3.5 h-3.5 text-jogja-goldLight"></i> Panel Admin</button></li>
+                    </ul>
+                </div>
+
+                <!-- Kontak Resmi -->
+                <div>
+                    <h4 class="font-serif text-white font-bold text-lg mb-4 text-jogja-goldLight">Kontak Resmi</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="phone" class="w-4 h-4 text-jogja-goldLight mt-0.5 shrink-0"></i>
+                            <a id="footerPhoneLink" href="tel:085869551488" class="hover:text-white transition"><span id="footerPhoneText">085869551488</span></a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="message-circle" class="w-4 h-4 text-jogja-goldLight mt-0.5 shrink-0"></i>
+                            <a id="footerWaLink" href="https://wa.me/6285869551488" target="_blank" rel="noopener" class="hover:text-white transition">Chat WhatsApp Admin</a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="mail" class="w-4 h-4 text-jogja-goldLight mt-0.5 shrink-0"></i>
+                            <a id="footerEmailLink" href="mailto:budayaprapanca@gmail.com" class="hover:text-white transition break-all"><span id="footerEmailText">budayaprapanca@gmail.com</span></a>
+                        </li>
+                        <li class="flex items-start gap-2.5">
+                            <i data-lucide="map-pin" class="w-4 h-4 text-jogja-goldLight mt-0.5 shrink-0"></i>
+                            <span id="footerAddressText">Jl. R.A. Kartini No. 1, Bantul, Daerah Istimewa Yogyakarta</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-6 text-center text-xs text-amber-200/70">
+                &copy; 2026 Perpustakaan Budaya Prapanca — SMAN 2 Bantul. Daerah Istimewa Yogyakarta.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ================= MODALS & OVERLAYS ================= -->
+
+    <!-- A. OVERLAY PENCARIAN GLOBAL -->
+    <div id="searchOverlay" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/95 backdrop-blur-sm flex items-center justify-center p-4 batik-pattern">
+        <button onclick="closeSearchOverlay()" class="absolute top-6 right-6 text-amber-100 hover:text-jogja-goldLight transition">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="w-full max-w-2xl text-center space-y-4">
+            <h3 class="font-serif text-white text-2xl sm:text-3xl font-bold">Cari Koleksi Budaya Prapanca</h3>
+            <div class="relative">
+                <input type="text" id="globalSearchInput" onkeyup="handleGlobalSearch(event)" placeholder="Ketik judul buku, pengarang, atau kode rak..."
+                    class="w-full px-6 py-4 rounded-2xl bg-jogja-mori text-jogja-soganDark text-lg shadow-2xl border-2 border-jogja-gold/50 focus:outline-none focus:ring-4 focus:ring-jogja-gold/40">
+                <button onclick="applyGlobalSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 bg-jogja-sogan hover:bg-jogja-soganDark text-jogja-goldLight p-2.5 rounded-xl transition">
+                    <i data-lucide="search" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-amber-200 text-sm">Contoh: Kraton, Sejarah Bantul, Fisika, Prapanca, Novel</p>
+        </div>
+    </div>
+
+    <!-- B. MODAL LOGIN / DAFTAR ANGGOTA -->
+    <div id="authModal" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-md shadow-2xl overflow-hidden border border-jogja-gold/40">
+            <div class="flex justify-between items-center px-6 pt-5 pb-3 border-b border-amber-100 bg-jogja-mori/50">
+                <h3 class="font-serif text-xl font-bold text-jogja-soganDark" id="authModalTitle">Masuk Anggota</h3>
+                <button onclick="closeAuthModal()" class="text-jogja-muted hover:text-jogja-soganDark p-1 rounded-lg transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Tabs -->
+            <div class="grid grid-cols-2 bg-jogja-mori p-1 mx-6 mt-4 rounded-xl border border-amber-100">
+                <button id="tabLogin" onclick="switchAuthTab('login')" class="py-2 text-sm font-bold rounded-lg bg-white text-jogja-soganDark shadow-sm transition">Masuk</button>
+                <button id="tabRegister" onclick="switchAuthTab('register')" class="py-2 text-sm font-semibold rounded-lg text-jogja-muted hover:text-jogja-soganDark transition">Daftar Anggota</button>
+            </div>
+
+            <!-- Form Login -->
+            <form id="loginForm" onsubmit="handleAuthSubmit(event, 'login')" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">NIS / Email Sekolah</label>
+                    <input type="text" id="loginUsername" required placeholder="contoh: 12345 atau nama@sma.belajar.id"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Kata Sandi</label>
+                    <input type="password" required placeholder="••••••••"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold py-3 rounded-xl shadow-md transition">
+                    Masuk ke Perpustakaan
+                </button>
+
+                <div class="relative my-4">
+                    <div class="absolute inset-0 flex items-center"><div class="w-full border-t border-amber-200"></div></div>
+                    <div class="relative flex justify-center text-xs"><span class="bg-white px-2 text-jogja-muted">atau masuk dengan</span></div>
+                </div>
+
+                <!-- Simulasi Akun Belajar.id / Google Sekolah -->
+                <button type="button" onclick="handleBelajarIdLogin()" class="w-full flex items-center justify-center gap-2.5 bg-jogja-mori hover:bg-amber-100/70 border border-jogja-gold/40 text-jogja-soganDark font-semibold py-2.5 px-4 rounded-xl text-sm transition">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-jogja-gold"></i>
+                    <span>Akun Belajar.id / Google Sekolah</span>
+                </button>
+            </form>
+
+            <!-- Form Register -->
+            <form id="registerForm" onsubmit="handleAuthSubmit(event, 'register')" class="hidden p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Nama Lengkap</label>
+                    <input type="text" id="regName" required placeholder="Contoh: Arjuna Prakoso"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">NIS / Kelas</label>
+                    <input type="text" required placeholder="Contoh: 2026045 / XI MIPA 2"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Email Aktif</label>
+                    <input type="email" required placeholder="nama@email.com"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-jogja-gold hover:bg-jogja-goldLight text-jogja-soganDark font-bold py-3 rounded-xl shadow-md transition">
+                    Daftar Anggota Baru
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- C. MODAL DETAIL BUKU -->
+    <div id="bookModal" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[90vh] overflow-y-auto shadow-2xl border border-jogja-gold/40">
+            <div class="sticky top-0 bg-jogja-mori/95 backdrop-blur px-6 py-4 border-b border-amber-200 flex justify-between items-center z-10">
+                <div class="flex items-center gap-2">
+                    <span id="modalBookCategory" class="px-3 py-1 rounded-full text-xs font-bold bg-jogja-soganDark text-amber-50"></span>
+                    <span id="modalBookStatus" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                </div>
+                <button onclick="closeBookModal()" class="text-jogja-muted hover:text-jogja-soganDark p-1 rounded-lg transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-5">
+                <h3 id="modalBookTitle" class="font-serif text-2xl sm:text-3xl font-extrabold text-jogja-soganDark leading-snug"></h3>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm bg-jogja-mori p-4 rounded-2xl border border-amber-200">
+                    <div>
+                        <p class="text-xs text-jogja-muted">Pengarang</p>
+                        <p id="modalBookAuthor" class="font-bold text-jogja-soganDark mt-0.5"></p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-jogja-muted">Tahun Terbit</p>
+                        <p id="modalBookYear" class="font-bold text-jogja-soganDark mt-0.5"></p>
+                    </div>
+                    <div>
+                        <p class="text-xs text-jogja-muted">Kode Rak / DDC</p>
+                        <p id="modalBookShelf" class="font-bold text-jogja-sogan mt-0.5"></p>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-bold text-jogja-soganDark mb-2 flex items-center gap-2">
+                        <i data-lucide="align-left" class="w-4 h-4 text-jogja-gold"></i> Sinopsis Singkat
+                    </h4>
+                    <p id="modalBookSynopsis" class="text-jogja-muted text-sm leading-relaxed"></p>
+                </div>
+
+                <div class="flex justify-end gap-3 pt-4 border-t border-amber-100">
+                    <button onclick="closeBookModal()" class="px-5 py-2.5 rounded-xl border border-amber-300 text-jogja-sogan font-semibold text-sm hover:bg-jogja-mori transition">Tutup</button>
+                    <button id="btnReserveBook" onclick="reserveBook()" class="px-6 py-2.5 rounded-xl bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold text-sm shadow-md transition flex items-center gap-2 border border-jogja-gold/40">
+                        <i data-lucide="bookmark-check" class="w-4 h-4 text-jogja-goldLight"></i>
+                        <span>Pinjam / Reservasi</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- D. MODAL BANTUAN -->
+    <div id="helpModal" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-xl max-h-[85vh] overflow-y-auto shadow-2xl border border-jogja-gold/40">
+            <div class="sticky top-0 bg-jogja-soganDark text-white px-6 py-4 flex justify-between items-center rounded-t-3xl border-b-2 border-jogja-gold">
+                <h3 id="helpModalTitle" class="font-serif text-lg font-bold text-jogja-goldLight">Informasi</h3>
+                <button onclick="closeHelpModal()" class="text-amber-100/70 hover:text-jogja-goldLight transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div id="helpModalBody" class="p-6 text-jogja-muted text-sm leading-relaxed space-y-4">
+                <!-- Diisi dinamis -->
+            </div>
+        </div>
+    </div>
+
+    <!-- D2. MODAL LOGIN ADMIN -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-sm shadow-2xl overflow-hidden border border-jogja-gold/50">
+            <div class="bg-jogja-soganDark text-white px-6 py-4 flex justify-between items-center border-b-2 border-jogja-gold">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="shield-check" class="w-5 h-5 text-jogja-goldLight"></i>
+                    <h3 class="font-serif text-lg font-bold text-jogja-goldLight">Login Admin</h3>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="text-amber-100/70 hover:text-jogja-goldLight transition">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="handleAdminLogin(event)" class="p-6 space-y-4">
+                <p class="text-xs text-jogja-muted">Masukkan kata sandi administrator untuk mengelola koleksi buku, kontak, dan pengumuman portal.</p>
+                <div>
+                    <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Password Admin</label>
+                    <input type="password" id="adminPasswordInput" required placeholder="Masukkan password admin"
+                        class="w-full px-4 py-2.5 rounded-xl border border-amber-200 text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                </div>
+                <button type="submit" class="w-full bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold py-3 rounded-xl shadow-md border border-jogja-gold/40 transition">
+                    Masuk Panel Admin
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- D3. MODAL DASHBOARD ADMIN -->
+    <div id="adminDashboardModal" class="hidden fixed inset-0 z-50 bg-jogja-soganDark/75 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-3xl w-full max-w-5xl max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-jogja-gold/50">
+            <!-- Header -->
+            <div class="bg-jogja-soganDark text-white px-5 sm:px-6 py-4 flex justify-between items-center border-b-2 border-jogja-gold shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-jogja-gold/20 border border-jogja-gold/50 flex items-center justify-center">
+                        <i data-lucide="settings" class="w-5 h-5 text-jogja-goldLight"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-lg sm:text-xl font-bold text-jogja-goldLight leading-none">Panel Admin Budaya Prapanca</h3>
+                        <p class="text-[11px] text-amber-200/80 mt-0.5">Data tersimpan otomatis di browser (localStorage)</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="logoutAdmin()" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-red-600/90 hover:bg-red-700 text-white text-xs font-bold border border-red-400/50 transition" title="Keluar dari sesi admin">
+                        <i data-lucide="log-out" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Keluar</span>
+                    </button>
+                    <button type="button" onclick="closeAdminDashboard()" class="text-amber-100/70 hover:text-jogja-goldLight p-1.5 rounded-lg transition" title="Tutup Panel Admin">
+                        <i data-lucide="x" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="bg-jogja-mori border-b border-amber-200 px-4 sm:px-6 pt-3 flex gap-2 overflow-x-auto shrink-0">
+                <button id="adminTabBooks" onclick="switchAdminTab('books')" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-jogja-soganDark border border-b-0 border-amber-200 flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="books" class="w-4 h-4 text-jogja-gold"></i> Kelola Buku
+                </button>
+                <button id="adminTabInfo" onclick="switchAdminTab('info')" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold text-jogja-muted hover:text-jogja-soganDark flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="contact" class="w-4 h-4"></i> Info &amp; Kontak
+                </button>
+                <button id="adminTabSecurity" onclick="switchAdminTab('security')" class="admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold text-jogja-muted hover:text-jogja-soganDark flex items-center gap-2 whitespace-nowrap">
+                    <i data-lucide="lock" class="w-4 h-4"></i> Keamanan
+                </button>
+            </div>
+
+            <!-- Body Content -->
+            <div class="p-5 sm:p-6 overflow-y-auto flex-1 space-y-6">
+                <!-- TAB 1: KELOLA BUKU (CRUD) -->
+                <div id="adminPanelBooks" class="space-y-6">
+                    <!-- Form Tambah / Edit Buku -->
+                    <form id="adminBookForm" onsubmit="saveAdminBook(event)" class="bg-jogja-mori/70 rounded-2xl p-4 sm:p-5 border border-jogja-gold/30 space-y-4">
+                        <div class="flex justify-between items-center">
+                            <h4 id="adminBookFormTitle" class="font-serif font-bold text-jogja-soganDark text-base">Tambah Buku Baru</h4>
+                            <button type="button" id="cancelEditBtn" onclick="resetBookForm()" class="hidden text-xs font-semibold text-jogja-terracotta hover:underline">Batal Edit</button>
+                        </div>
+                        <input type="hidden" id="adminBookId">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Judul Buku *</label>
+                                <input type="text" id="adminBookTitle" required placeholder="Judul lengkap buku" class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Penulis *</label>
+                                <input type="text" id="adminBookAuthor" required placeholder="Nama pengarang" class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Kategori *</label>
+                                <select id="adminBookCategory" required class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                                    <option value="Budaya & Sejarah Jogja">Budaya &amp; Sejarah Jogja</option>
+                                    <option value="Fiksi & Sastra">Fiksi &amp; Sastra</option>
+                                    <option value="Sains & Pelajaran">Sains &amp; Pelajaran</option>
+                                    <option value="Referensi & Ensiklopedia">Referensi &amp; Ensiklopedia</option>
+                                    <option value="Jurnal & Karya Siswa">Jurnal &amp; Karya Siswa</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Tahun Terbit *</label>
+                                <input type="number" id="adminBookYear" required min="1900" max="2100" value="2026" class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">ISBN</label>
+                                <input type="text" id="adminBookIsbn" placeholder="978-602-..." class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Stok *</label>
+                                    <input type="number" id="adminBookStock" required min="0" value="1" class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Status *</label>
+                                    <select id="adminBookStatus" required class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                                        <option value="Tersedia">Tersedia</option>
+                                        <option value="Dipinjam">Dipinjam</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Kode Rak / DDC</label>
+                                <input type="text" id="adminBookShelf" placeholder="Contoh: 959.82 / Rak B-01" class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div class="sm:col-span-2">
+                                <label class="block text-[11px] font-bold text-jogja-sogan mb-1">Sinopsis Singkat *</label>
+                                <input type="text" id="adminBookSynopsis" required placeholder="Ringkasan singkat isi buku..." class="w-full px-3 py-2 rounded-lg border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" id="adminBookSubmitBtn" class="px-5 py-2.5 rounded-xl bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold text-sm shadow-sm transition flex items-center gap-2">
+                                <i data-lucide="plus-circle" class="w-4 h-4 text-jogja-goldLight"></i>
+                                <span>Simpan Buku</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Pencarian & Tabel Buku -->
+                    <div class="space-y-3">
+                        <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+                            <p class="text-sm font-bold text-jogja-soganDark">Daftar Koleksi (<span id="adminBookCount">0</span>)</p>
+                            <div class="relative w-full sm:w-64">
+                                <i data-lucide="search" class="w-4 h-4 text-jogja-muted absolute left-3 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="adminBookSearch" oninput="renderAdminBooks()" placeholder="Cari buku di tabel..." class="w-full pl-9 pr-3 py-2 rounded-xl border border-amber-200 text-xs focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto rounded-2xl border border-amber-200">
+                            <table class="w-full text-left text-xs sm:text-sm">
+                                <thead class="bg-jogja-soganDark text-amber-50 text-xs">
+                                    <tr>
+                                        <th class="px-4 py-3 font-semibold">Judul &amp; Penulis</th>
+                                        <th class="px-4 py-3 font-semibold hidden md:table-cell">Kategori</th>
+                                        <th class="px-4 py-3 font-semibold">Stok</th>
+                                        <th class="px-4 py-3 font-semibold">Status</th>
+                                        <th class="px-4 py-3 font-semibold text-right">Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="adminBookTableBody" class="divide-y divide-amber-100 bg-white">
+                                    <!-- Diisi dinamis -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 2: INFO & KONTAK -->
+                <div id="adminPanelInfo" class="hidden space-y-5">
+                    <form onsubmit="saveSiteSettings(event)" class="bg-jogja-mori/70 rounded-2xl p-5 border border-jogja-gold/30 space-y-4">
+                        <h4 class="font-serif font-bold text-jogja-soganDark text-base">Pengaturan Informasi &amp; Kontak Portal</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Nomor Telepon / WhatsApp</label>
+                                <input type="text" id="setPhone" required class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Email Resmi</label>
+                                <input type="email" id="setEmail" required class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Alamat Perpustakaan</label>
+                            <input type="text" id="setAddress" required class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Banner Pengumuman (kosongkan jika tidak ditampilkan)</label>
+                            <textarea id="setAnnouncement" rows="2" placeholder="Contoh: Libur semester mulai tanggal 20 Desember 2026..." class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none"></textarea>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold text-sm shadow-md transition flex items-center gap-2">
+                                <i data-lucide="save" class="w-4 h-4 text-jogja-goldLight"></i>
+                                <span>Simpan Perubahan</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- TAB 3: KEAMANAN -->
+                <div id="adminPanelSecurity" class="hidden space-y-5">
+                    <form onsubmit="changeAdminPassword(event)" class="bg-jogja-mori/70 rounded-2xl p-5 border border-jogja-gold/30 space-y-4">
+                        <h4 class="font-serif font-bold text-jogja-soganDark text-base">Ganti Password Admin</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Password Lama</label>
+                                <input type="password" id="oldAdminPass" required class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Password Baru</label>
+                                <input type="password" id="newAdminPass" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-jogja-sogan mb-1.5">Konfirmasi Password Baru</label>
+                                <input type="password" id="confirmAdminPass" required minlength="4" class="w-full px-3.5 py-2.5 rounded-xl border border-amber-200 bg-white text-sm focus:ring-2 focus:ring-jogja-gold focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-6 py-2.5 rounded-xl bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold text-sm shadow-md transition">
+                                Perbarui Password
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-white rounded-2xl p-5 border border-amber-200 flex flex-col justify-between gap-3">
+                            <div>
+                                <h5 class="font-bold text-jogja-soganDark text-sm">Reset Data ke Default</h5>
+                                <p class="text-xs text-jogja-muted mt-1">Mengembalikan 9 koleksi buku bawaan, info kontak awal, pengumuman, dan password default.</p>
+                            </div>
+                            <button onclick="openResetConfirm()" class="w-full py-2.5 rounded-xl bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 font-bold text-xs transition">
+                                Reset Data Default
+                            </button>
+                        </div>
+                        <div class="bg-white rounded-2xl p-5 border border-amber-200 flex flex-col justify-between gap-3">
+                            <div>
+                                <h5 class="font-bold text-jogja-soganDark text-sm">Keluar dari Sesi Admin</h5>
+                                <p class="text-xs text-jogja-muted mt-1">Akhiri sesi admin saat ini agar panel tidak dapat diakses tanpa password.</p>
+                            </div>
+                            <button type="button" onclick="logoutAdmin()" class="w-full py-2.5 rounded-xl bg-jogja-gold/20 hover:bg-jogja-gold text-jogja-soganDark border border-jogja-gold/50 font-bold text-xs transition flex items-center justify-center gap-2">
+                                <i data-lucide="log-out" class="w-4 h-4"></i>
+                                <span>Logout Admin</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- D4. MODAL KONFIRMASI (Pengganti confirm() bawaan browser) -->
+    <div id="confirmActionModal" class="hidden fixed inset-0 z-[60] bg-jogja-soganDark/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl w-full max-w-sm shadow-2xl border border-jogja-gold/40 p-6 space-y-4">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+                    <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h4 id="confirmTitle" class="font-bold text-jogja-soganDark text-sm">Konfirmasi</h4>
+                    <p id="confirmMessage" class="text-xs text-jogja-muted mt-0.5"></p>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl border border-amber-200 text-xs font-semibold text-jogja-text hover:bg-jogja-mori transition">Batal</button>
+                <button id="confirmYesBtn" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition">Ya, Lanjutkan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- E. TOAST NOTIFICATION -->
+    <div id="toast" class="hidden fixed bottom-6 right-6 z-50 bg-jogja-soganDark text-amber-50 px-5 py-3.5 rounded-2xl shadow-2xl border border-jogja-gold flex items-center gap-3 text-sm font-medium max-w-sm">
+        <i data-lucide="check-circle" class="w-5 h-5 text-jogja-goldLight shrink-0"></i>
+        <span id="toastMessage">Berhasil!</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        const STORAGE_KEYS = {
+            books: 'bp_books_v1',
+            settings: 'bp_settings_v1',
+            adminPass: 'bp_admin_pass_v1',
+            adminSession: 'bp_admin_session_v1'
+        };
+
+        const DEFAULT_ADMIN_PASS = 'exsco1976';
+
+        const DEFAULT_SETTINGS = {
+            phone: '085869551488',
+            email: 'budayaprapanca@gmail.com',
+            address: 'Jl. R.A. Kartini No. 1, Bantul, Daerah Istimewa Yogyakarta',
+            announcement: ''
+        };
+
+        // Data 9 Koleksi Buku Realistis Budaya Prapanca (Default)
+        const DEFAULT_BOOKS = [
+            {
+                id: 1,
+                category: 'Budaya & Sejarah Jogja',
+                title: 'Kraton Yogyakarta: Filosofi & Tata Ruang',
+                author: 'Dr. Sri Margana, dkk.',
+                year: 2023,
+                isbn: '978-602-1234-01-1',
+                stock: 4,
+                shelf: '959.82 / Rak B-01',
+                status: 'Tersedia',
+                color: 'from-jogja-sogan to-jogja-soganDark',
+                synopsis: 'Mengupas tuntas filosofi sumbu imajiner Yogyakarta, makna simbolik arsitektur Keraton, serta peran budaya Jawa dalam membangun karakter masyarakat Bantul dan sekitarnya.'
+            },
+            {
+                id: 2,
+                category: 'Fiksi & Sastra',
+                title: 'Ronggeng Dukuh Paruk',
+                author: 'Ahmad Tohari',
+                year: 2019,
+                isbn: '978-602-03-8888-2',
+                stock: 3,
+                shelf: '899.221 / Rak F-04',
+                status: 'Tersedia',
+                color: 'from-amber-700 to-jogja-soganDark',
+                synopsis: 'Novel klasik Indonesia yang menyajikan potret sosial, tradisi lokal, dan kisah kemanusiaan yang mendalam dengan bahasa puitis.'
+            },
+            {
+                id: 3,
+                category: 'Budaya & Sejarah Jogja',
+                title: 'Sejarah Kabupaten Bantul & Gerakan Diponegoro',
+                author: 'KRT. Jatiningrat',
+                year: 2021,
+                isbn: '978-602-4567-03-5',
+                stock: 2,
+                shelf: '959.82 / Rak B-03',
+                status: 'Dipinjam',
+                color: 'from-jogja-terracotta to-jogja-soganDark',
+                synopsis: 'Dokumentasi sejarah peran penting masyarakat Bantul dalam perjuangan Pangeran Diponegoro serta peninggalan bersejarah di wilayah Selarong dan sekitarnya.'
+            },
+            {
+                id: 4,
+                category: 'Sains & Pelajaran',
+                title: 'Fisika Modern & Aplikasi Energi Terbarukan',
+                author: 'Prof. Yohanes Surya',
+                year: 2024,
+                isbn: '978-623-0011-04-8',
+                stock: 6,
+                shelf: '530 / Rak S-02',
+                status: 'Tersedia',
+                color: 'from-stone-700 to-jogja-soganDark',
+                synopsis: 'Membahas konsep fisika modern secara kontekstual dan mudah dipahami, dilengkapi studi kasus pemanfaatan energi surya dan angin di wilayah pesisir selatan Bantul.'
+            },
+            {
+                id: 5,
+                category: 'Referensi & Ensiklopedia',
+                title: 'Ensiklopedia Batik Klasik Gaya Yogyakarta',
+                author: 'Tim Kurator Museum Batik',
+                year: 2022,
+                isbn: '978-602-9876-05-9',
+                stock: 2,
+                shelf: '746.6 / Rak R-01',
+                status: 'Tersedia',
+                color: 'from-yellow-800 to-jogja-soganDark',
+                synopsis: 'Panduan visual lengkap ratusan motif batik klasik Yogyakarta seperti Kawung, Parang, dan Sidomukti beserta filosofi warna sogan dan tata cara penggunaannya.'
+            },
+            {
+                id: 6,
+                category: 'Jurnal & Karya Siswa',
+                title: 'Antologi Cerpen Remaja SMAN 2 Bantul: Senja di Kartini',
+                author: 'Ekskul Literasi Prapanca',
+                year: 2025,
+                isbn: '978-623-5544-06-2',
+                stock: 5,
+                shelf: '899.221 / Rak K-02',
+                status: 'Tersedia',
+                color: 'from-jogja-soganMid to-stone-900',
+                synopsis: 'Kumpulan karya tulis fiksi terbaik siswa-siswi SMAN 2 Bantul yang mengangkat tema persahabatan, semangat belajar, dan kehidupan remaja di Yogyakarta.'
+            },
+            {
+                id: 7,
+                category: 'Fiksi & Sastra',
+                title: 'Kakawin Nagarakretagama (Terjemahan & Anotasi)',
+                author: 'Mpu Prapanca',
+                year: 2020,
+                isbn: '978-602-7788-07-4',
+                stock: 3,
+                shelf: '899.222 / Rak F-01',
+                status: 'Tersedia',
+                color: 'from-amber-800 to-stone-900',
+                synopsis: 'Karya sastra agung yang menjadi inspirasi nama Perpustakaan Budaya Prapanca. Menyajikan catatan sejarah, tata negara, dan kebudayaan Nusantara abad ke-14.'
+            },
+            {
+                id: 8,
+                category: 'Sains & Pelajaran',
+                title: 'Biologi Konservasi & Ekosistem Pesisir Parangtritis',
+                author: 'Dr. Ratna Dewi, M.Si.',
+                year: 2023,
+                isbn: '978-623-3322-08-1',
+                stock: 2,
+                shelf: '577 / Rak S-05',
+                status: 'Dipinjam',
+                color: 'from-jogja-terracotta to-stone-900',
+                synopsis: 'Buku referensi ilmiah mengenai keanekaragaman hayati gumuk pasir Parangtritis dan pentingnya pelestarian lingkungan pesisir selatan DIY.'
+            },
+            {
+                id: 9,
+                category: 'Jurnal & Karya Siswa',
+                title: 'Buletin Riset Pelajar: Budaya & Teknologi Edisi XII',
+                author: 'KIR SMAN 2 Bantul',
+                year: 2026,
+                isbn: '978-623-9900-09-7',
+                stock: 4,
+                shelf: '050 / Rak K-04',
+                status: 'Tersedia',
+                color: 'from-jogja-sogan to-amber-950',
+                synopsis: 'Jurnal tahunan Kelompok Ilmiah Remaja (KIR) SMAN 2 Bantul yang memuat hasil penelitian sederhana seputar inovasi lokal dan pelestarian bahasa Jawa.'
+            }
+        ];
+
+        function loadFromStorage(key, fallback) {
+            try {
+                const raw = localStorage.getItem(key);
+                return raw ? JSON.parse(raw) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveToStorage(key, value) {
+            try {
+                localStorage.setItem(key, JSON.stringify(value));
+            } catch (e) {
+                console.error('Gagal menyimpan ke localStorage:', e);
+            }
+        }
+
+        let books = loadFromStorage(STORAGE_KEYS.books, JSON.parse(JSON.stringify(DEFAULT_BOOKS)));
+        let siteSettings = loadFromStorage(STORAGE_KEYS.settings, { ...DEFAULT_SETTINGS });
+        let isAdminLoggedIn = loadFromStorage(STORAGE_KEYS.adminSession, false);
+        let confirmCallback = null;
+
+        function getAdminPassword() {
+            return localStorage.getItem(STORAGE_KEYS.adminPass) || DEFAULT_ADMIN_PASS;
+        }
+
+        function applySiteSettings() {
+            const cleanWa = siteSettings.phone.replace(/[^0-9]/g, '').replace(/^0/, '62');
+            document.getElementById('topPhoneText').textContent = siteSettings.phone;
+            document.getElementById('topPhoneLink').href = `tel:${siteSettings.phone}`;
+            document.getElementById('topWaLink').href = `https://wa.me/${cleanWa}`;
+            document.getElementById('topEmailText').textContent = siteSettings.email;
+            document.getElementById('topEmailLink').href = `mailto:${siteSettings.email}`;
+
+            document.getElementById('footerPhoneText').textContent = siteSettings.phone;
+            document.getElementById('footerPhoneLink').href = `tel:${siteSettings.phone}`;
+            document.getElementById('footerWaLink').href = `https://wa.me/${cleanWa}`;
+            document.getElementById('footerEmailText').textContent = siteSettings.email;
+            document.getElementById('footerEmailLink').href = `mailto:${siteSettings.email}`;
+            document.getElementById('footerAddressText').textContent = siteSettings.address;
+
+            const annBar = document.getElementById('announcementBar');
+            const annText = document.getElementById('announcementText');
+            if (siteSettings.announcement && siteSettings.announcement.trim() !== '') {
+                annText.textContent = siteSettings.announcement.trim();
+                annBar.classList.remove('hidden');
+            } else {
+                annBar.classList.add('hidden');
+            }
+
+            // Sinkronisasi teks tombol Admin
+            document.getElementById('topAdminBtnText').textContent = isAdminLoggedIn ? 'Panel Admin' : 'Admin';
+        }
+
+        // Konten Modal Bantuan
+        const helpContents = {
+            tentang: {
+                title: 'Tentang Budaya Prapanca',
+                html: `<p><strong>Perpustakaan Budaya Prapanca</strong> adalah pusat sumber belajar resmi milik <strong>SMAN 2 Bantul</strong>, Daerah Istimewa Yogyakarta.</p>
+                       <p>Nama <em>Prapanca</em> diambil dari pujangga besar Nusantara penulis Kakawin Nagarakretagama, sebagai simbol semangat pencatatan ilmu pengetahuan, pelestarian sejarah, dan kecintaan terhadap budaya.</p>
+                       <p>Kami berkomitmen menyediakan ruang baca yang nyaman, koleksi buku yang relevan, serta layanan digital yang memudahkan seluruh siswa, guru, dan tenaga kependidikan.</p>`
+            },
+            aturan: {
+                title: 'Aturan & Tata Tertib Perpustakaan',
+                html: `<ul class="list-disc pl-5 space-y-2">
+                        <li>Pemustaka wajib menjaga ketenangan dan kebersihan di dalam ruang baca.</li>
+                        <li>Tas dan barang bawaan diletakkan di loker yang telah disediakan.</li>
+                        <li>Maksimal peminjaman adalah <strong>2 eksemplar buku</strong> dengan durasi <strong>7 hari kerja</strong>.</li>
+                        <li>Dapat diperpanjang 1 kali selama buku tidak sedang direservasi oleh anggota lain.</li>
+                        <li>Menjaga kondisi fisik buku; kerusakan atau kehilangan wajib diganti dengan buku yang sama atau setara.</li>
+                       </ul>`
+            },
+            pinjam: {
+                title: 'Cara Pinjam & Registrasi Anggota',
+                html: `<ol class="list-decimal pl-5 space-y-2">
+                        <li>Masuk menggunakan tombol <strong>Login / Daftar Anggota</strong> di pojok kanan atas atau gunakan <strong>Akun Belajar.id</strong>.</li>
+                        <li>Cari buku di halaman <strong>Katalog Koleksi</strong> dan pastikan statusnya <strong>Tersedia</strong>.</li>
+                        <li>Klik <strong>Detail Buku</strong> lalu tekan tombol <strong>Pinjam / Reservasi</strong>.</li>
+                        <li>Kunjungi meja layanan pustakawan di Jl. R.A. Kartini No. 1, Bantul untuk mengambil buku.</li>
+                       </ol>`
+            },
+            tim: {
+                title: 'Pustakawan / Tim Budaya Prapanca',
+                html: `<div class="space-y-3">
+                        <p>Perpustakaan dikelola oleh tim pustakawan profesional SMAN 2 Bantul yang siap membantu kebutuhan riset dan literasi Anda.</p>
+                        <div class="bg-jogja-mori p-4 rounded-xl border border-jogja-gold/30">
+                            <p class="font-bold text-jogja-soganDark">Narahubung Layanan:</p>
+                            <p>Telepon / WA: <strong>085869551488</strong></p>
+                            <p>Email: <strong>budayaprapanca@gmail.com</strong></p>
+                        </div>
+                       </div>`
+            },
+            qa: {
+                title: 'Tanya Jawab (Q&A)',
+                html: `<div class="space-y-4">
+                        <div>
+                            <p class="font-bold text-jogja-soganDark">Siapa saja yang boleh meminjam buku?</p>
+                            <p>Seluruh siswa, guru, dan staf aktif SMAN 2 Bantul yang terdaftar sebagai anggota perpustakaan.</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-jogja-soganDark">Bagaimana jika buku sedang berstatus "Dipinjam"?</p>
+                            <p>Anda tetap dapat menghubungi admin melalui WhatsApp 085869551488 untuk mendapatkan informasi estimasi tanggal pengembalian.</p>
+                        </div>
+                        <div>
+                            <p class="font-bold text-jogja-soganDark">Apakah siswa bisa menyumbangkan karya tulis ke perpustakaan?</p>
+                            <p>Tentu! Kami sangat mendukung koleksi <em>Jurnal &amp; Karya Siswa</em> untuk dipajang dan dibaca warga sekolah.</p>
+                        </div>
+                       </div>`
+            }
+        };
+
+        let activeCategory = 'Semua';
+        let currentUser = null;
+        let selectedBook = null;
+
+        // Render Katalog Buku
+        function renderBooks(list) {
+            const grid = document.getElementById('bookGrid');
+            const emptyState = document.getElementById('emptyState');
+            grid.innerHTML = '';
+
+            if (list.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
+            list.forEach(book => {
+                const isAvailable = book.status === 'Tersedia';
+                const statusClass = isAvailable
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+
+                const card = document.createElement('div');
+                card.className = 'bg-white rounded-2xl overflow-hidden border border-jogja-gold/25 shadow-sm hover:shadow-xl hover:-translate-y-1 transition duration-300 flex flex-col';
+                card.innerHTML = `
+                    <div class="h-40 bg-gradient-to-br ${book.color} p-5 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute inset-0 batik-pattern opacity-40"></div>
+                        <div class="relative z-10 flex justify-between items-start gap-2">
+                            <span class="px-2.5 py-1 rounded-full bg-black/25 backdrop-blur text-amber-50 text-[11px] font-bold tracking-wide border border-jogja-gold/30">
+                                ${book.category}
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${statusClass}">
+                                ${book.status}
+                            </span>
+                        </div>
+                        <div class="relative z-10 flex justify-between items-end">
+                            <span class="text-[11px] font-semibold text-amber-200/90 tracking-wider uppercase">${book.shelf}</span>
+                            <i data-lucide="book-open" class="w-8 h-8 text-jogja-goldLight/40"></i>
+                        </div>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col">
+                        <h3 class="font-serif text-lg font-bold text-jogja-soganDark mb-1.5 leading-snug line-clamp-2">${book.title}</h3>
+                        <p class="text-xs text-jogja-muted flex items-center gap-1.5 mb-3">
+                            <i data-lucide="feather" class="w-3.5 h-3.5 text-jogja-gold"></i> ${book.author} • ${book.year}
+                        </p>
+                        <button onclick="openBookModal(${book.id})" class="mt-auto w-full py-2.5 rounded-xl bg-jogja-mori hover:bg-jogja-soganDark text-jogja-soganDark hover:text-amber-50 font-bold text-sm border border-jogja-gold/30 transition">
+                            Detail Buku
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+            lucide.createIcons();
+        }
+
+        // Filter & Pencarian Real-time
+        function setCategory(cat) {
+            activeCategory = cat;
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.category === cat) {
+                    btn.className = 'cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-soganDark text-amber-50 border border-jogja-gold/40 transition';
+                } else {
+                    btn.className = 'cat-btn px-4 py-2 rounded-full text-sm font-semibold bg-jogja-mori text-jogja-text hover:bg-amber-100 transition';
+                }
+            });
+            filterBooks();
+        }
+
+        function filterBooks() {
+            const keyword = document.getElementById('bookSearchInput').value.toLowerCase();
+            const filtered = books.filter(b => {
+                const matchCat = activeCategory === 'Semua' || b.category === activeCategory;
+                const matchKey = b.title.toLowerCase().includes(keyword) ||
+                                 b.author.toLowerCase().includes(keyword) ||
+                                 b.shelf.toLowerCase().includes(keyword) ||
+                                 b.category.toLowerCase().includes(keyword);
+                return matchCat && matchKey;
+            });
+            renderBooks(filtered);
+        }
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+
+        // Overlay Pencarian Global
+        function openSearchOverlay() {
+            document.getElementById('searchOverlay').classList.remove('hidden');
+            setTimeout(() => document.getElementById('globalSearchInput').focus(), 100);
+        }
+        function closeSearchOverlay() {
+            document.getElementById('searchOverlay').classList.add('hidden');
+        }
+        function handleGlobalSearch(e) {
+            if (e.key === 'Enter') applyGlobalSearch();
+        }
+        function applyGlobalSearch() {
+            const val = document.getElementById('globalSearchInput').value;
+            document.getElementById('bookSearchInput').value = val;
+            closeSearchOverlay();
+            filterBooks();
+            document.getElementById('katalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Auth Modal
+        function openAuthModal(tab) {
+            document.getElementById('authModal').classList.remove('hidden');
+            switchAuthTab(tab);
+        }
+        function closeAuthModal() {
+            document.getElementById('authModal').classList.add('hidden');
+        }
+        function switchAuthTab(tab) {
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('tabLogin');
+            const tabReg = document.getElementById('tabRegister');
+            const title = document.getElementById('authModalTitle');
+
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = 'py-2 text-sm font-bold rounded-lg bg-white text-jogja-soganDark shadow-sm transition';
+                tabReg.className = 'py-2 text-sm font-semibold rounded-lg text-jogja-muted hover:text-jogja-soganDark transition';
+                title.textContent = 'Masuk Anggota';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = 'py-2 text-sm font-bold rounded-lg bg-white text-jogja-soganDark shadow-sm transition';
+                tabLogin.className = 'py-2 text-sm font-semibold rounded-lg text-jogja-muted hover:text-jogja-soganDark transition';
+                title.textContent = 'Daftar Anggota Baru';
+            }
+        }
+        function handleAuthSubmit(e, type) {
+            e.preventDefault();
+            const name = type === 'login'
+                ? document.getElementById('loginUsername').value.split('@')[0]
+                : document.getElementById('regName').value;
+            setLoggedInUser(name);
+            closeAuthModal();
+            showToast(type === 'login' ? `Sugeng rawuh, ${name}!` : `Pendaftaran anggota berhasil. Sugeng rawuh, ${name}!`);
+        }
+        function handleBelajarIdLogin() {
+            setLoggedInUser('Siswa SMAN 2 Bantul');
+            closeAuthModal();
+            showToast('Berhasil masuk dengan Akun Belajar.id!');
+        }
+        function setLoggedInUser(name) {
+            currentUser = name;
+            document.getElementById('authArea').innerHTML = `
+                <div class="flex items-center gap-3">
+                    <span class="flex items-center gap-1.5 text-jogja-goldLight font-semibold">
+                        <i data-lucide="user-check" class="w-4 h-4"></i> ${name}
+                    </span>
+                    <button onclick="logout()" class="text-xs bg-white/10 hover:bg-red-700 px-2.5 py-1 rounded-full transition">Keluar</button>
+                </div>
+            `;
+            lucide.createIcons();
+        }
+        function logout() {
+            currentUser = null;
+            document.getElementById('authArea').innerHTML = `
+                <button onclick="openAuthModal('login')" class="flex items-center gap-1.5 bg-jogja-gold/20 hover:bg-jogja-gold hover:text-jogja-soganDark border border-jogja-gold/50 px-3.5 py-1 rounded-full font-semibold transition duration-200">
+                    <i data-lucide="user" class="w-3.5 h-3.5"></i>
+                    <span>Login / Daftar Anggota</span>
+                </button>
+            `;
+            lucide.createIcons();
+            showToast('Anda telah keluar dari akun.');
+        }
+
+        // Book Detail Modal
+        function openBookModal(id) {
+            const b = books.find(item => item.id === id);
+            if (!b) return;
+            selectedBook = b;
+            document.getElementById('modalBookCategory').textContent = b.category;
+            document.getElementById('modalBookTitle').textContent = b.title;
+            document.getElementById('modalBookAuthor').textContent = b.author;
+            document.getElementById('modalBookYear').textContent = b.year;
+            document.getElementById('modalBookShelf').textContent = b.shelf;
+            document.getElementById('modalBookSynopsis').textContent = b.synopsis;
+
+            const statusEl = document.getElementById('modalBookStatus');
+            const reserveBtn = document.getElementById('btnReserveBook');
+            if (b.status === 'Tersedia') {
+                statusEl.textContent = 'Tersedia';
+                statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+                reserveBtn.disabled = false;
+                reserveBtn.className = 'px-6 py-2.5 rounded-xl bg-jogja-soganDark hover:bg-jogja-sogan text-amber-50 font-bold text-sm shadow-md transition flex items-center gap-2 border border-jogja-gold/40';
+            } else {
+                statusEl.textContent = 'Sedang Dipinjam';
+                statusEl.className = 'px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800';
+                reserveBtn.disabled = false;
+                reserveBtn.className = 'px-6 py-2.5 rounded-xl bg-jogja-terracotta hover:bg-jogja-sogan text-white font-bold text-sm shadow-md transition flex items-center gap-2';
+            }
+
+            document.getElementById('bookModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeBookModal() {
+            document.getElementById('bookModal').classList.add('hidden');
+        }
+        function reserveBook() {
+            closeBookModal();
+            if (!currentUser) {
+                openAuthModal('login');
+                showToast('Silakan masuk sebagai anggota untuk reservasi buku.');
+                return;
+            }
+            if (selectedBook && selectedBook.status === 'Tersedia') {
+                showToast(`Reservasi "${selectedBook.title}" berhasil! Silakan ambil di meja pustakawan.`);
+            } else {
+                showToast(`Anda masuk daftar tunggu untuk "${selectedBook.title}". Kami akan memberi kabar!`);
+            }
+        }
+
+        // Help Modal
+        function openHelpModal(key) {
+            const data = helpContents[key];
+            if (!data) return;
+            document.getElementById('helpModalTitle').textContent = data.title;
+            document.getElementById('helpModalBody').innerHTML = data.html;
+            document.getElementById('helpModal').classList.remove('hidden');
+        }
+        function closeHelpModal() {
+            document.getElementById('helpModal').classList.add('hidden');
+        }
+
+        // Toast Helper
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 4000);
+        }
+
+        // ================= LOGIKA PANEL ADMIN =================
+        function openAdminGate() {
+            if (isAdminLoggedIn) {
+                openAdminDashboard();
+            } else {
+                document.getElementById('adminPasswordInput').value = '';
+                document.getElementById('adminLoginModal').classList.remove('hidden');
+                setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+            }
+        }
+        function closeAdminLoginModal() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminPasswordInput').value;
+            if (input === getAdminPassword()) {
+                isAdminLoggedIn = true;
+                saveToStorage(STORAGE_KEYS.adminSession, true);
+                try { sessionStorage.setItem('bp_admin_session', 'active'); } catch (err) {}
+                applySiteSettings();
+                closeAdminLoginModal();
+                openAdminDashboard();
+                showToast('Berhasil masuk sebagai Admin Budaya Prapanca.');
+            } else {
+                showToast('Password admin salah! Silakan coba lagi.');
+            }
+        }
+        function openAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.remove('hidden');
+            switchAdminTab('books');
+            renderAdminBooks();
+            loadSettingsToForm();
+            lucide.createIcons();
+        }
+        function closeAdminDashboard() {
+            document.getElementById('adminDashboardModal').classList.add('hidden');
+        }
+        function switchAdminTab(tab) {
+            const panels = {
+                books: document.getElementById('adminPanelBooks'),
+                info: document.getElementById('adminPanelInfo'),
+                security: document.getElementById('adminPanelSecurity')
+            };
+            const btns = {
+                books: document.getElementById('adminTabBooks'),
+                info: document.getElementById('adminTabInfo'),
+                security: document.getElementById('adminTabSecurity')
+            };
+            Object.keys(panels).forEach(k => {
+                if (k === tab) {
+                    panels[k].classList.remove('hidden');
+                    btns[k].className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-bold bg-white text-jogja-soganDark border border-b-0 border-amber-200 flex items-center gap-2 whitespace-nowrap';
+                } else {
+                    panels[k].classList.add('hidden');
+                    btns[k].className = 'admin-tab-btn px-4 py-2.5 rounded-t-xl text-sm font-semibold text-jogja-muted hover:text-jogja-soganDark flex items-center gap-2 whitespace-nowrap';
+                }
+            });
+            lucide.createIcons();
+        }
+
+        // CRUD Buku
+        function renderAdminBooks() {
+            const tbody = document.getElementById('adminBookTableBody');
+            const kw = (document.getElementById('adminBookSearch').value || '').toLowerCase();
+            const filtered = books.filter(b =>
+                b.title.toLowerCase().includes(kw) ||
+                b.author.toLowerCase().includes(kw) ||
+                b.category.toLowerCase().includes(kw)
+            );
+            document.getElementById('adminBookCount').textContent = filtered.length;
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-6 text-center text-jogja-muted text-xs">Tidak ada buku yang cocok.</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(b => {
+                const badge = b.status === 'Tersedia'
+                    ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
+                    : 'bg-amber-50 text-amber-700 border-amber-200';
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-jogja-mori/60 transition';
+                tr.innerHTML = `
+                    <td class="px-4 py-3">
+                        <p class="font-bold text-jogja-soganDark line-clamp-1">${b.title}</p>
+                        <p class="text-[11px] text-jogja-muted">${b.author} • ${b.year}${b.isbn ? ' • ' + b.isbn : ''}</p>
+                    </td>
+                    <td class="px-4 py-3 hidden md:table-cell text-xs text-jogja-muted">${b.category}</td>
+                    <td class="px-4 py-3 font-semibold text-jogja-soganDark">${b.stock ?? 1}</td>
+                    <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold border ${badge}">${b.status}</span></td>
+                    <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
+                        <button onclick="editAdminBook(${b.id})" class="p-1.5 rounded-lg bg-jogja-mori text-jogja-sogan hover:bg-jogja-gold hover:text-jogja-soganDark transition" title="Edit">
+                            <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="confirmDeleteBook(${b.id})" class="p-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-600 hover:text-white transition" title="Hapus">
+                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+            lucide.createIcons();
+        }
+
+        function saveAdminBook(e) {
+            e.preventDefault();
+            const idVal = document.getElementById('adminBookId').value;
+            const palette = [
+                'from-jogja-sogan to-jogja-soganDark',
+                'from-amber-700 to-jogja-soganDark',
+                'from-jogja-terracotta to-jogja-soganDark',
+                'from-stone-700 to-jogja-soganDark'
+            ];
+
+            const bookData = {
+                title: document.getElementById('adminBookTitle').value.trim(),
+                author: document.getElementById('adminBookAuthor').value.trim(),
+                category: document.getElementById('adminBookCategory').value,
+                year: parseInt(document.getElementById('adminBookYear').value, 10) || 2026,
+                isbn: document.getElementById('adminBookIsbn').value.trim(),
+                stock: parseInt(document.getElementById('adminBookStock').value, 10) || 0,
+                status: document.getElementById('adminBookStatus').value,
+                shelf: document.getElementById('adminBookShelf').value.trim() || 'Umum',
+                synopsis: document.getElementById('adminBookSynopsis').value.trim()
+            };
+
+            if (idVal) {
+                const idx = books.findIndex(b => b.id === parseInt(idVal, 10));
+                if (idx !== -1) {
+                    books[idx] = { ...books[idx], ...bookData };
+                    showToast(`Buku "${bookData.title}" berhasil diperbarui.`);
+                }
+            } else {
+                const newId = books.length > 0 ? Math.max(...books.map(b => b.id)) + 1 : 1;
+                books.unshift({
+                    id: newId,
+                    ...bookData,
+                    color: palette[newId % palette.length]
+                });
+                showToast(`Buku "${bookData.title}" berhasil ditambahkan.`);
+            }
+
+            saveToStorage(STORAGE_KEYS.books, books);
+            resetBookForm();
+            renderAdminBooks();
+            filterBooks();
+        }
+
+        function editAdminBook(id) {
+            const b = books.find(item => item.id === id);
+            if (!b) return;
+            document.getElementById('adminBookId').value = b.id;
+            document.getElementById('adminBookTitle').value = b.title;
+            document.getElementById('adminBookAuthor').value = b.author;
+            document.getElementById('adminBookCategory').value = b.category;
+            document.getElementById('adminBookYear').value = b.year;
+            document.getElementById('adminBookIsbn').value = b.isbn || '';
+            document.getElementById('adminBookStock').value = b.stock ?? 1;
+            document.getElementById('adminBookStatus').value = b.status;
+            document.getElementById('adminBookShelf').value = b.shelf || '';
+            document.getElementById('adminBookSynopsis').value = b.synopsis || '';
+
+            document.getElementById('adminBookFormTitle').textContent = 'Edit Buku';
+            document.getElementById('adminBookSubmitBtn').innerHTML = '<i data-lucide="save" class="w-4 h-4 text-jogja-goldLight"></i><span>Perbarui Buku</span>';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            lucide.createIcons();
+            document.getElementById('adminBookForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function resetBookForm() {
+            document.getElementById('adminBookForm').reset();
+            document.getElementById('adminBookId').value = '';
+            document.getElementById('adminBookFormTitle').textContent = 'Tambah Buku Baru';
+            document.getElementById('adminBookSubmitBtn').innerHTML = '<i data-lucide="plus-circle" class="w-4 h-4 text-jogja-goldLight"></i><span>Simpan Buku</span>';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function confirmDeleteBook(id) {
+            const b = books.find(item => item.id === id);
+            if (!b) return;
+            openConfirmModal(
+                'Hapus Buku',
+                `Yakin ingin menghapus "${b.title}" dari katalog?`,
+                () => {
+                    books = books.filter(item => item.id !== id);
+                    saveToStorage(STORAGE_KEYS.books, books);
+                    renderAdminBooks();
+                    filterBooks();
+                    showToast('Buku berhasil dihapus.');
+                }
+            );
+        }
+
+        // Pengaturan Info & Kontak
+        function loadSettingsToForm() {
+            document.getElementById('setPhone').value = siteSettings.phone;
+            document.getElementById('setEmail').value = siteSettings.email;
+            document.getElementById('setAddress').value = siteSettings.address;
+            document.getElementById('setAnnouncement').value = siteSettings.announcement || '';
+        }
+        function saveSiteSettings(e) {
+            e.preventDefault();
+            siteSettings = {
+                phone: document.getElementById('setPhone').value.trim(),
+                email: document.getElementById('setEmail').value.trim(),
+                address: document.getElementById('setAddress').value.trim(),
+                announcement: document.getElementById('setAnnouncement').value.trim()
+            };
+            saveToStorage(STORAGE_KEYS.settings, siteSettings);
+            applySiteSettings();
+            showToast('Info & kontak berhasil diperbarui.');
+        }
+
+        // Keamanan & Reset Data
+        function changeAdminPassword(e) {
+            e.preventDefault();
+            const oldP = document.getElementById('oldAdminPass').value;
+            const newP = document.getElementById('newAdminPass').value;
+            const confP = document.getElementById('confirmAdminPass').value;
+
+            if (oldP !== getAdminPassword()) {
+                showToast('Password lama tidak sesuai.');
+                return;
+            }
+            if (newP !== confP) {
+                showToast('Konfirmasi password baru tidak cocok.');
+                return;
+            }
+            localStorage.setItem(STORAGE_KEYS.adminPass, newP);
+            e.target.reset();
+            showToast('Password admin berhasil diperbarui!');
+        }
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            try {
+                localStorage.removeItem(STORAGE_KEYS.adminSession);
+                sessionStorage.removeItem('bp_admin_session');
+            } catch (err) {}
+            const passInput = document.getElementById('adminPasswordInput');
+            if (passInput) passInput.value = '';
+            closeAdminDashboard();
+            applySiteSettings();
+            showToast('Admin telah berhasil keluar. Data perpustakaan tetap aman tersimpan.');
+        }
+        function openResetConfirm() {
+            openConfirmModal(
+                'Reset Data Default',
+                'Semua perubahan buku, kontak, pengumuman, dan password akan dikembalikan ke pengaturan awal.',
+                () => {
+                    localStorage.removeItem(STORAGE_KEYS.books);
+                    localStorage.removeItem(STORAGE_KEYS.settings);
+                    localStorage.removeItem(STORAGE_KEYS.adminPass);
+                    books = JSON.parse(JSON.stringify(DEFAULT_BOOKS));
+                    siteSettings = { ...DEFAULT_SETTINGS };
+                    applySiteSettings();
+                    loadSettingsToForm();
+                    renderAdminBooks();
+                    filterBooks();
+                    showToast('Data berhasil dikembalikan ke default.');
+                }
+            );
+        }
+
+        // Modal Konfirmasi Kustom
+        function openConfirmModal(title, message, onYes) {
+            document.getElementById('confirmTitle').textContent = title;
+            document.getElementById('confirmMessage').textContent = message;
+            confirmCallback = onYes;
+            document.getElementById('confirmActionModal').classList.remove('hidden');
+            lucide.createIcons();
+        }
+        function closeConfirmModal() {
+            confirmCallback = null;
+            document.getElementById('confirmActionModal').classList.add('hidden');
+        }
+        document.getElementById('confirmYesBtn').addEventListener('click', () => {
+            if (typeof confirmCallback === 'function') confirmCallback();
+            closeConfirmModal();
+        });
+
+        // Inisialisasi Awal
+        document.addEventListener('DOMContentLoaded', () => {
+            applySiteSettings();
+            renderBooks(books);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
